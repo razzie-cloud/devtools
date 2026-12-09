@@ -1,18 +1,94 @@
 # Dev Tools
 
-A personal developer toolbox for Razzie Cloud. Format, decode, inspect and
-compare data in the browser, with DNS lookups through a small authenticated API.
+A private Razzie Cloud developer toolbox. JSON, tokens, time, encodings, URLs,
+UUIDs, line diffs, hashes/HMAC and random strings run in the browser. Only DNS
+lookups use the Go service. There is no database, broker token or saved document
+storage.
 
-**Status: design only.** No application, dependencies or stack integration have
-been implemented.
+## Run
 
-Read the [design plan](docs/design.md) for the utility list, first-release scope,
-privacy rules, architecture and implementation acceptance criteria.
+From the Razzie Cloud parent, run `make local-up`, then open
+<http://devtools.localhost:8080> and sign in through Access Gateway. `LOCAL_PORT`
+changes the shared port. Local Compose uses Air with a read-only source mount;
+reload the browser after compilation. The standalone app requires a Gateway
+with signed PASETO identity discovery and a proxy that strips incoming identity
+headers, performs forward auth and forwards the verified UUID/name/assertion.
 
-This directory is an independent local Git repository. The intended repository
-name is `razzie-cloud/devtools`; no remote has been created or configured.
-Parent submodule registration remains pending until a remote and published
-initial commit are available. Do not track these files as ordinary parent files.
+```sh
+ORIGIN=http://devtools.localhost:8080 \
+LANDING_ORIGIN=http://home.localhost:8080 \
+ACCESS_GATEWAY_URL=http://127.0.0.1:8081 go run ./cmd/devtools
+```
 
-There is nothing to build or run yet. Publishing, deployment and implementation
-are separate work from this design.
+This standalone command does not create authentication sessions or bypass the
+proxy. Never expose the private listener directly as an unauthenticated service.
+
+| Setting | Flag | Default / purpose |
+| --- | --- | --- |
+| `SERVICE_PORT` | `--port` | `8080`, private HTTP listener |
+| `ORIGIN` | `--origin` | Required exact public app origin |
+| `LANDING_ORIGIN` | `--landing-origin` | `https://home.razzie.cloud` |
+| `ACCESS_GATEWAY_URL` | `--access-gateway-url` | Required discovery origin; private HTTP is supported |
+| `DNS_DOH_URL` | `--dns-doh-url` | `https://cloudflare-dns.com/dns-query`; operator-only HTTPS JSON endpoint |
+| `LOG_LEVEL` | `--log-level` | `INFO`; DEBUG/INFO/WARN/ERROR |
+
+Parent Compose and Swarm use `DEVTOOLS_DNS_DOH_URL` for the resolver setting.
+Swarm selects `DEVTOOLS_IMAGE_TAG` and runs two stateless replicas. Publishing
+component commits/images and deploying remain separate authorized actions.
+
+## Use and privacy
+
+Tools have direct links at `/tools/<slug>`: `json`, `tokens`, `time`, `encoding`,
+`urls`, `uuid`, `diff`, `hashes`, `dns`. The directory supports search, categories
+and favorites. Theme follows the system unless changed. Only theme/favorites
+persist in browser storage, under the verified Gateway UUID.
+
+Inputs/results live only in the active tool. Clear, navigation and reload discard
+them, cancel workers/requests and suppress late output. Expiry-time transfer to
+Time is explicit and consumed once. There is no input history, per-tool draft,
+authentication-triggered cleanup or server transformation fallback. Browser
+memory/clipboard erasure is not promised. Copy writes only on a user click.
+
+JWT and PASETO inspection always stays unverified. Only v4.public messages are
+inspected; local payloads remain encrypted, with readable untrusted footers.
+The utility never verifies/signs/decrypts tokens or fetches URLs from claims.
+JSON format/minify preserves number lexemes and duplicate members, warning on
+repeated decoded names. Diff and JSON use cancellable workers. Time requires an
+explicit unit or ISO timestamp with an offset; seconds support millisecond
+precision. The URL editor accepts HTTP(S) URLs and follows browser URL normalization and can change query
+encoding; signed URLs may become invalid. At most 1,000 query parameters are
+editable. HMAC keys are UTF-8 and signatures are hex.
+
+DNS needs an explicit Lookup. Its POST contains only name/type and uses the
+configured resolver's view, which may differ from a LAN resolver. DNSSEC AD is
+resolver-reported, not independently verified. Query names, answers, tokens and
+keys are absent from application logs and URLs. The external resolver sees DNS
+queries and may retain them under its own policy.
+
+Limits: 1 MiB per editor, 4 MiB output, 256 JSON nesting levels; diff permits
+256 KiB/5,000 lines per side and a two-second worker budget. DNS has a 4 KiB
+request limit, five-second deadline, 64 KiB upstream cap, 100 displayed records
+and eight concurrent lookups per replica. Excess DNS work returns retryable 429;
+there is no queue. The DNS JSON adapter is compatible with Cloudflare's documented
+API; it is not the standard DNS wire format.
+
+## Verify
+
+```sh
+go build ./...
+go vet ./...
+go test ./...
+CHROMIUM_EXECUTABLE_PATH=/usr/bin/brave go test -race ./...
+docker build -t devtools:check .
+```
+
+Tests use disposable loopback Gateway and resolver stubs; no real DNS requests
+or databases. Browser tests skip unless `CHROMIUM_EXECUTABLE_PATH` is set and
+are required in CI. Set `DEVTOOLS_SCREENSHOT_DIR` to capture rendered production
+screens. See [verification](docs/verification.md), [design](docs/design.md) and
+[static mockups](docs/mockups/README.md). Mockups retain their fixed examples;
+they are separate from the implemented app.
+
+The repository is a local parent submodule with origin
+`https://github.com/razzie-cloud/devtools.git`. Its remote remains unpublished;
+publish component commits before publishing the parent pin.

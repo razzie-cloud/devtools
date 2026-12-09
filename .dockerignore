@@ -1,0 +1,6 @@
+.git
+docs
+tests
+.env
+*.png
+!internal/web/static/*.png

@@ -12,8 +12,9 @@ there are no shared workspaces, public inputs or interactions between users.
 - Support the shared Razzie Cloud identity, branding, themes and mobile layout.
 - Prefer platform APIs and maintained libraries to custom parsers or cryptography.
 
-This document describes future implementation. The repository currently contains
-only planning documents.
+This document records the first-release design. The implemented app follows the
+contracts below; see [verification](verification.md) for completed checks and
+remaining live acceptance. Static mockups remain under `docs/mockups/`.
 
 ## Utility inventory
 
@@ -58,14 +59,28 @@ panels when space permits. Announce errors and copy status accessibly.
 
 JWT and PASETO appear beside each other in the token tool. Sending a decoded
 field to another tool, such as a timestamp converter, is an explicit action that
-moves data in memory only. Do not create a general recipe engine.
+moves data directly to the destination's active input. Discard the transfer after
+use; do not retain a shared input cache. Do not create a general recipe engine.
 
 Use the shared embedded PicoCSS/HTMX shell and local JavaScript modules. HTMX
 changes the tool panel and its navigation state while preserving direct links
-and back/forward navigation. Disable HTMX history snapshots. Keep current tool
-inputs in memory across same-app navigation; provide Clear for the active tool
-and Clear all for the session. A reload clears them. Do not promise recovery
-after a tab closes or a session expires.
+and back/forward navigation. Disable HTMX history snapshots. Keep inputs and
+results only while needed by the active tool; do not retain per-tool drafts or
+input history. Provide Clear for the active tool. Clearing or leaving a tool
+discards its inputs/results and cancels pending work so late results cannot
+restore them. Returning to a tool, including through back/forward navigation,
+starts empty unless receiving an explicit transfer. A reload also starts empty.
+
+## JSON formatting contract
+
+- Formatting and minification change only insignificant whitespace. Preserve
+  number spelling and precision, string contents, member order and duplicate
+  member names. Do not round numbers through JavaScript `Number` values.
+- Preserve duplicate members and show a warning; never silently keep only the
+  first or last value. Compare decoded member names within each object when
+  detecting duplicates.
+- Select a maintained formatter that preserves these properties. A plain
+  `JSON.parse`/`JSON.stringify` round trip does not meet this contract.
 
 ## Token inspection contract
 
@@ -160,7 +175,7 @@ Expose copy failures and never read the clipboard without a user action.
 
 - Independent Go module intended as `github.com/razzie-cloud/devtools`. Use the
   current platform Go toolchain when implementation begins (Planner currently
-  declares Go 1.27.4). No Go module is needed for this planning-only repository.
+  declares Go 1.27.4). The implementation uses an independent Go module.
 - Small embedded Go HTTP service: configuration, templates/assets, Gateway
   identity verification and the DNS adapter. No database, broker token, Redis,
   S3 connection, background jobs or additional worker service.
@@ -191,7 +206,8 @@ the user or changes server authorization.
 
 Research before implementing each nontrivial parser; pin only dependencies that
 are actually selected, vendor browser assets with licenses and keep builds
-reproducible. No dependency is installed by this design plan.
+reproducible. The selected, pinned browser dependencies are recorded in
+`internal/web/static/vendor/manifest.json`.
 
 - [CyberChef](https://github.com/gchq/CyberChef) demonstrates established
   client-side transformations. Evaluate individual maintained libraries rather
@@ -214,11 +230,14 @@ reproducible. No dependency is installed by this design plan.
 
 1. Review this plan, then implement the protected shell and the first-release
    tools, including PASETO inspection and DNS. Keep later utilities out of the
-   initial implementation. No production mockup or application exists yet.
+   initial implementation. Static mockups remain separate from the implemented app.
 2. Verify malformed encodings, Unicode, timestamp bounds, UUID vectors, known
    hash/HMAC results, diff limits and untrusted text rendering. Test PASETO v4
    messages with signatures/footers, local tokens and unsupported versions; JWT
    expiry displays must never imply signature verification.
+   JSON format/minify tests must preserve `9007199254740993`, precise decimals
+   and exponent forms, and retain both members of `{"id":1,"id":2}` with a
+   duplicate-key warning. Include escaped duplicate names and nested objects.
 3. Use a disposable local resolver stub for all DNS tests: record types, PTR
    conversion, status differences, invalid input, redirects, timeouts, oversized
    responses, record caps, concurrency and absence of sensitive logs. Prove that
@@ -227,6 +246,8 @@ reproducible. No dependency is installed by this design plan.
    worker cancellation and browser history with production CSP. Capture network
    traffic to prove nondns inputs stay in the browser, and DNS requests contain
    only name/type. Check that inputs are absent from browser storage/history.
+   Verify that leaving and returning to a tool starts empty, explicit transfers
+   are consumed once, and Clear/navigation prevent late work from restoring data.
 5. Test identity spoofing/revocation, missing/expired keys and DNS origin checks.
    Run Go build/vet/full/race checks, focused browser tests and the image build.
 6. Integrate in owning repositories: parent Compose/Caddy/local startup, infra
@@ -234,8 +255,11 @@ reproducible. No dependency is installed by this design plan.
    guides. Follow existing Air development and unprivileged-image conventions.
    Test `make local-up` preparation with isolated fixtures; this app adds no
    database grant or broker token. Validate stack configuration without deploying.
-7. Publish component commits/images only when authorized, then register/pin the
-   published repository with standard Git submodule commands. Do not publish a
-   parent pointer to an unavailable component commit.
+7. Publish component commits/images only when authorized. Use standard Git
+   submodule commands for registration/pin updates. Do not publish a parent
+   pointer to an unavailable component commit.
 
-For this design-only delivery, stop before implementation and stack changes.
+The production app and stack configuration are implemented locally. Publishing
+component commits/images, updating committed parent pins and deploying remain
+separate authorized actions. Browser URL editing caps query parameters at 1,000;
+JSON caps nesting at 256 levels in addition to the size/time budgets above.
