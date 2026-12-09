@@ -33,7 +33,11 @@ func TestBrowser(t *testing.T) {
 	var bad []string
 	var apiBodies []string
 	var hungarian atomic.Bool
+	var skipThemeScript atomic.Bool
 	b := browser.Start(func(r browser.Request) browser.Response {
+		if skipThemeScript.Load() && strings.HasSuffix(r.URL, "/static/app.js") {
+			return browser.Response{Status: 200, Type: "text/javascript"}
+		}
 		if strings.HasPrefix(r.URL, "chrome-extension://") {
 			return browser.Response{Status: 204}
 		}
@@ -87,6 +91,27 @@ func TestBrowser(t *testing.T) {
 		}
 	}()
 	b.Call("Page.addScriptToEvaluateOnNewDocument", map[string]any{"source": `window.cspErrors=[];addEventListener('securitypolicyviolation',e=>cspErrors.push(e.violatedDirective));`})
+	// With the app module unavailable, CSS must already match the system theme.
+	skipThemeScript.Store(true)
+	for _, theme := range []string{"light", "dark"} {
+		b.Call("Emulation.setEmulatedMedia", map[string]any{"features": []map[string]string{{"name": "prefers-color-scheme", "value": theme}}})
+		for _, width := range []int{320, 390, 768, 1440} {
+			b.Viewport(width, 1000)
+			b.Navigate(server.URL + "/")
+			b.Run(`await wait(()=>document.readyState==='complete');assert(!document.documentElement.hasAttribute('data-theme'),'CSS default before script');assert(getComputedStyle(document.documentElement).backgroundColor===` + browser.Quote(map[string]string{"light": "rgb(247, 248, 250)", "dark": "rgb(16, 23, 34)"}[theme]) + `,'system background before script');assert(document.documentElement.scrollWidth<=innerWidth,'startup overflow');assert(visible(el('.account-link')),'startup account visible');`)
+			if width == 390 || width == 1440 {
+				saveScreenshot(t, b, theme, "startup", width)
+			}
+		}
+	}
+	skipThemeScript.Store(false)
+	for _, theme := range []string{"light", "dark", "system"} {
+		b.Run(`localStorage.setItem('devtools:'+document.body.dataset.user,JSON.stringify({theme:` + browser.Quote(theme) + `}));`)
+		b.Navigate(server.URL + "/")
+		b.Run(`await wait(()=>document.body.dataset.ready==='true');assert(el('#theme').value===` + browser.Quote(theme) + `,'saved theme selected');assert(document.documentElement.dataset.theme===` + browser.Quote(map[string]string{"light": "light", "dark": "dark", "system": "dark"}[theme]) + `,'saved theme applied');`)
+	}
+	b.Call("Emulation.setEmulatedMedia", map[string]any{"features": []map[string]string{{"name": "prefers-color-scheme", "value": "light"}}})
+	b.Run(`await wait(()=>document.documentElement.dataset.theme==='light');localStorage.clear();`)
 	b.Navigate(server.URL + "/tools/json")
 	b.Run(`await wait(()=>document.body.dataset.ready==='true');const x=await import('/static/tools.js');
  const input='{"id":9007199254740993,"decimal":0.1234567890123456789,"exponent":1e999,"x":1,"\\u0078":2,"child":{"x":3}}';
