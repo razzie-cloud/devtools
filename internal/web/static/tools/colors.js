@@ -77,7 +77,7 @@ export function run(fields, action = 'convert') {
  const renderedBackground = composite(background,canvas), renderedForeground = composite(foreground,renderedBackground);
  const first = luminance(renderedForeground), second = luminance(renderedBackground);
  const ratio = (Math.max(first,second) + 0.05) / (Math.min(first,second) + 0.05);
- const labels = fields._language === 'hu' ? ['Előtér','Háttér','Alap','Megfelel','Nem felel meg'] : ['Foreground','Background','Canvas','Pass','Fail'];
+ const labels = ['Foreground','Background','Canvas','Pass','Fail'].map(source => fields._messages?.[source] || source);
  const original = [foreground,background,canvas].map(formats);
  const text = original.map((color,index) => `${labels[index]}\nHEX: ${color.hex}\nRGB: ${color.rgb}\nHSL: ${color.hsl}`).join('\n\n');
  const rows = [

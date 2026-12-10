@@ -116,3 +116,16 @@ Set `DEVTOOLS_SCREENSHOT_DIR` to regenerate the sixteen production screenshots.
 Official vectors in `tests/testdata/paseto-v4.json` come from
 <https://github.com/paseto-standard/test-vectors/blob/master/v4.json> and include
 public test-only keys; no production credentials are used.
+
+## Catalog discovery — 10 December 2026
+
+- Server and browser copy now share one embedded catalog; no separately fetched
+  Hungarian dictionary can fail or drift. Each HTMX swap refreshes browser messages.
+  Cron/color generated labels use that catalog instead of language branches.
+- BCP 47 catalog filenames register languages automatically. Ordinary Go tests
+  cover regional/weighted negotiation, fallback, catalog validity, coverage and
+  third-language discovery. Parent checks also reject missing template copy,
+  duplicate keys and placeholder mismatches.
+- Final build/vet, the full race/browser suite (94 checks across ten packages),
+  and the local production image build passed. Cron/color tests use the actual
+  Hungarian catalog. Fixtures were local; nothing was published or deployed.

@@ -48,7 +48,7 @@ async function run(action){
  try{
  if(hasExtension(tool)){
   const module=await loadExtension(tool);if(epoch!==generation)return;activeExtension=module;
-  const fields={_language:$('#app').dataset.language};for(const e of document.querySelectorAll('#app .field input,#app .field textarea,#app .toolbar select'))fields[e.id]=bounded(e.type==='checkbox'?String(e.checked):e.value);
+  const fields={_language:$('#app').dataset.language,_messages:language};for(const e of document.querySelectorAll('#app .field input,#app .field textarea,#app .toolbar select'))fields[e.id]=bounded(e.type==='checkbox'?String(e.checked):e.value);
   busy(true);feedback(t('Working…'));
   if(needsDOM(tool)){const result=await module.run(fields,action);if(epoch===generation){render(result);busy(false);}}
   else runWorker({tool,fields,action},epoch);return;
@@ -105,6 +105,7 @@ function filter(){
  if($('#no-results'))$('#no-results').hidden=!!$('.tool-card:not([hidden])');
 }
 async function init(){
+language=JSON.parse($('#app').dataset.messages||'{}');
  cancel();const epoch=generation;toolCleanup?.();toolCleanup=null;activeExtension=null;document.body.dataset.ready='false';if($('#main h1'))document.title=$('#main h1').textContent+' · Razzie Cloud';if($('#theme'))$('#theme').value=prefs.theme;updateFields();
  document.querySelectorAll('.favorite').forEach(b=>{const yes=prefs.favorites.includes(b.closest('.tool-card').dataset.slug);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'★':'☆';});
  if($('#favorites-only')&&location.hash==='#favorites')$('#favorites-only').checked=true;
@@ -150,5 +151,4 @@ document.addEventListener('htmx:responseError',()=>{transfer=null;});
 document.addEventListener('htmx:sendError',()=>{transfer=null;});
 document.addEventListener('click',event=>{if(event.target.closest('[data-favorites-link]')){document.addEventListener('htmx:afterSwap',()=>{if($('#favorites-only')){$('#favorites-only').checked=true;filter();}},{once:true});}});
 addEventListener('pagehide',()=>{erase();transfer=null;});addEventListener('pageshow',event=>{if(event.persisted){erase();transfer=null;}});
-if($('#app').dataset.language==='hu'){try{const response=await fetch('/static/hu.json');language=await response.json();}catch{}}
 init();

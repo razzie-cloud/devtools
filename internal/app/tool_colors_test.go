@@ -1,10 +1,15 @@
 package app
 
-import "testing"
+import (
+	"github.com/razzie-cloud/devtools/internal/locale"
+	"testing"
+)
 
 func TestToolColors(t *testing.T) {
-	testToolBrowser(t, "colors", `
+	testToolBrowser(t, "colors", `const messages=`+locale.Hungarian.BrowserMessages()+`;
+
 const check=(input,background='#ffffff',canvas='#ffffff')=>tool.run({input,background,canvas});
+const hu=tool.run({input:'#000',background:'#fff',canvas:'#fff',_language:'hu',_messages:messages});assert(hu.text.includes('Előtér')&&hu.text.includes('Háttér')&&hu.text.includes('Alap'),'Hungarian labels from catalog');assert(hu.rows.some(row=>row[1]==='Megfelel'),'Hungarian result from catalog');
 const near=(actual,expected,epsilon=1e-8)=>Math.abs(actual-expected)<epsilon;
 const row=(result,key)=>result.rows.find(item=>item[0]===key)?.[1];
 assert(near(check('#000').ratio,21)&&near(check('#fff','#000').ratio,21),'black/white vector');

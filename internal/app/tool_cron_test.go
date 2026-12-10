@@ -1,9 +1,13 @@
 package app
 
-import "testing"
+import (
+	"github.com/razzie-cloud/devtools/internal/locale"
+	"testing"
+)
 
 func TestToolCron(t *testing.T) {
-	testToolBrowser(t, "cron", `
+	testToolBrowser(t, "cron", `const messages=`+locale.Hungarian.BrowserMessages()+`;
+
  const preview=(input,reference='2026-01-01T00:00:00Z',zone='UTC',extra={})=>tool.run({input,reference,zone,...extra});
  const first=preview('*/15 * * * *');
  assert(first.text.includes('Every 15 minutes'),'human explanation');
@@ -19,7 +23,7 @@ func TestToolCron(t *testing.T) {
  assert(fold.text.includes('2026-10-25T00:30:00.000Z')&&!fold.text.includes('2026-10-25T01:30:00.000Z'),'fixed-time fold runs once');
  const interval=preview('*/30 2 * * *','2026-10-24T23:00:00Z','Europe/Budapest');
  for(const iso of ['2026-10-25T00:00:00.000Z','2026-10-25T00:30:00.000Z','2026-10-25T01:00:00.000Z','2026-10-25T01:30:00.000Z'])assert(interval.text.includes(iso),'interval DST fold '+iso);
- assert(preview('0 9 * * MON-FRI','2026-12-09T08:00:00Z','Europe/Budapest',{_language:'hu'}).text.includes('Következő futások'),'Hungarian output');
+ assert(preview('0 9 * * MON-FRI','2026-12-09T08:00:00Z','Europe/Budapest',{_language:'hu',_messages:messages}).text.includes('Következő futások'),'Hungarian output');
  for(const input of ['', '* * * *', '* * * * * *', '0 0 L * *', '0 0 * * MON#2', '@daily', '99 * * * *', '*/0 * * * *', 'x'.repeat(513)]){
   let failed=false;try{preview(input)}catch{failed=true}assert(failed,'reject invalid or unsupported '+input);
  }

@@ -12,18 +12,6 @@ export const sample = {
 const dialect = 'Vixie-style, 5 fields; Sunday = 0 or 7; day fields use OR.';
 const dst = 'Croner DST policy: fixed clock times run once in a repeated hour and at the first valid time after a gap; interval schedules repeat the folded hour and skip missing times.';
 const budget = 'Preview shows at most 10 runs within 10 years. Nothing is scheduled.';
-const copy = {
- en: {
-  description: 'Schedule', timezone: 'Time zone', after: 'Preview after (UTC)',
-  next: 'Next runs (UTC | selected time zone)', none: 'No matching run within 10 years.', or: 'OR', dialect,
- },
- hu: {
-  description: 'Ütemezés', timezone: 'Időzóna', after: 'Előnézet kezdete (UTC)',
-  next: 'Következő futások (UTC | kiválasztott időzóna)', none: '10 éven belül nincs egyező futási időpont.', or: 'VAGY',
-  dialect: 'Vixie-jellegű, 5 mező; vasárnap = 0 vagy 7; a napmezők között VAGY kapcsolat van.',
- },
-};
-
 export function run(fields) {
  const expression = bounded(fields.input || '', 512).trim();
  const parts = expression.split(/\s+/);
@@ -36,10 +24,11 @@ export function run(fields) {
  }
  const zone = bounded(fields.zone || '', 100).trim();
  if(!zone) throw Error('Enter an IANA time zone, such as UTC or Europe/Budapest.');
- const locale = fields._language === 'hu' ? 'hu' : 'en';
+ const locale = fields._language || 'en';
+ const t = source => fields._messages?.[source] || source;
  let formatter;
  try {
-  formatter = new Intl.DateTimeFormat(locale === 'hu' ? 'hu-HU' : 'en-GB', {
+  formatter = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
    timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
    hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'longOffset', hourCycle: 'h23',
   });
@@ -60,7 +49,7 @@ export function run(fields) {
    paused: true, stopAt: end,
   });
   const dates = schedule.nextRuns(10, after);
-  const labels = copy[locale];
+  const labels = {or:t('OR'),next:t('Next runs (UTC | selected time zone)'),none:t('No matching run within 10 years.'),timezone:t('Time zone'),after:t('Preview after (UTC)'),dialect:t(dialect)};
   const describe = pattern => cronstrue.toString(pattern, {
    locale, use24HourTimeFormat: true, dayOfWeekStartIndexZero: true,
    logicalAndDayFields: false, throwExceptionOnParseError: true,
