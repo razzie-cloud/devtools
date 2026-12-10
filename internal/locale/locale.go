@@ -3,7 +3,6 @@ package locale
 import (
 	"embed"
 	"encoding/json"
-	"fmt"
 	"io/fs"
 	"path"
 	"strings"
@@ -80,25 +79,9 @@ func (l Language) Tag() string {
 	return "en"
 }
 
-func (l Language) T(source string, args ...any) string {
+func (l Language) T(source string) string {
 	if translated := catalogs[l][source]; translated != "" {
-		source = translated
+		return translated
 	}
-	if len(args) == 0 {
-		return source
-	}
-	return fmt.Sprintf(source, args...)
-}
-
-// BrowserMessages shares the server catalog; JSON remains escaped by html/template.
-func (l Language) BrowserMessages() string {
-	messages := catalogs[l]
-	if messages == nil {
-		return "{}"
-	}
-	raw, err := json.Marshal(messages)
-	if err != nil {
-		panic(err)
-	}
-	return string(raw)
+	return source
 }

@@ -1,12 +1,12 @@
 package app
 
 import (
-	"github.com/razzie-cloud/devtools/internal/locale"
+	"github.com/razzie-cloud/devtools/tests/browser"
 	"testing"
 )
 
 func TestToolCron(t *testing.T) {
-	testToolBrowser(t, "cron", `const messages=`+locale.Hungarian.BrowserMessages()+`;
+	testToolBrowser(t, "cron", `const messages=`+string(browser.Read("internal/web/static/hu.json"))+`;
 
  const preview=(input,reference='2026-01-01T00:00:00Z',zone='UTC',extra={})=>tool.run({input,reference,zone,...extra});
  const first=preview('*/15 * * * *');

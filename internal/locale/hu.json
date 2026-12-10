@@ -589,17 +589,5 @@
   "The tool could not be loaded. Reload and try again.": "Az eszköz nem tölthető be. Frissítse az oldalt, és próbálja újra.",
   "The sample could not be loaded.": "A minta nem tölthető be.",
   "Signed-in account": "Bejelentkezett fiók",
-  "Manage your account": "Saját fiók kezelése",
-  "Foreground": "Előtér",
-  "Background": "Háttér",
-  "Canvas": "Alap",
-  "Pass": "Megfelel",
-  "Fail": "Nem felel meg",
-  "OR": "VAGY",
-  "Time zone": "Időzóna",
-  "Preview after (UTC)": "Előnézet kezdete (UTC)",
-  "Next runs (UTC | selected time zone)": "Következő futások (UTC | kiválasztott időzóna)",
-  "No matching run within 10 years.": "10 éven belül nincs egyező futási időpont.",
-  "Vixie-style, 5 fields; Sunday = 0 or 7; day fields use OR.": "Vixie-jellegű, 5 mező; vasárnap = 0 vagy 7; a napmezők között VAGY kapcsolat van.",
-  "URL editor supports at most 1,000 query parameters.": "Az URL-szerkesztő legfeljebb 1000 lekérdezési paramétert támogat."
+  "Manage your account": "Saját fiók kezelése"
 }

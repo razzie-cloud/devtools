@@ -148,3 +148,24 @@ public test-only keys; no production credentials are used.
 - Final build/vet, the full race/browser suite (94 checks across ten packages),
   and the local production image build passed. Cron/color tests use the actual
   Hungarian catalog. Fixtures were local; nothing was published or deployed.
+
+## Separate browser/backend catalogs — 10 December 2026
+
+- Partially reversed `3365cd8`: browser JSON is served separately again at
+  `/static/<tag>.json`, and full backend dictionaries are no longer embedded in
+  HTML. Backend filename discovery, weighted/regional matching, English fallback,
+  missing accessible-label translations and catalog validity/coverage remain.
+- Browser loading uses the selected tag for every language, with an empty English
+  catalog, successful-download caching, source-text fallback on network/HTTP/JSON
+  failures and retries on later navigation. HTMX initialization ignores stale
+  async loads. Cron/color labels use the browser catalog without language branches.
+- Each catalog set has its own key coverage. Paired-language checks prevent adding
+  a backend language without a browser file; parent checks validate placeholders
+  and duplicate keys in both sets. No shared repository dependency was added.
+- Build, vet, the full race/browser suite (95 checks across ten packages) and a
+  local image build passed. Browser checks cover an arbitrary third-language tag,
+  invalid/missing downloads, recovery, cached loads and a language change after
+  an app swap. The existing layout matrix and later full-height sidebar checks
+  passed; representative light/dark screenshots were visually inspected in /tmp.
+- The later sidebar commit is preserved. No production service, live resolver,
+  publication or deployment was used.

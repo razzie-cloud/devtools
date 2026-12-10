@@ -40,6 +40,10 @@ infra owns Swarm. No push, release or deployment without explicit authorization.
 Every UI change must include English source messages and Hungarian catalog entries,
 including accessible labels, configured cards, browser copy and errors. Keep machine
 identifiers and user content literal. Catalog files are BCP 47 tags; adding a catalog
-registers its language automatically. Keep all catalogs' source keys and placeholders
-in sync. Run the module tests (including translation coverage) and the parent's
+registers its language automatically. Backend catalogs live in `internal/locale/`;
+browser catalogs live in `internal/web/static/<tag>.json` and are fetched by the
+selected tag. Keep the two sets separate, each with its own source keys and
+placeholder coverage; add both when adding a language. Browser loading must use
+generic language tags and English source fallback, never an English/Hungarian
+branch. `static/en.json` is the empty English fallback catalog. Run the module tests (including translation coverage) and the parent's
 `make test-localization`; inspect both languages/themes at mobile/tablet/desktop.

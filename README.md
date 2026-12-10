@@ -104,3 +104,16 @@ they are separate from the implemented app.
 The repository is a local parent submodule with origin
 `https://github.com/razzie-cloud/devtools.git`. Its remote remains unpublished;
 publish component commits before publishing the parent pin.
+
+## Translation catalogs
+
+Backend messages use `internal/locale/<tag>.json`. Browser messages have independent
+catalogs at `internal/web/static/<tag>.json`; the browser loads the selected tag
+and caches successful downloads for the page lifetime. Missing or invalid downloads
+fall back to the English source text and can be retried on later navigation.
+
+To add a language, add both catalogs with a BCP 47 filename such as `de.json`.
+The backend discovers languages from filenames; the browser uses the negotiated
+tag without language-specific branches. Browser and backend key sets may differ.
+`static/en.json` is empty because browser calls already contain English text.
+Catalog coverage, placeholder checks and browser tests cover each set separately.

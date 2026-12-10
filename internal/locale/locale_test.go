@@ -74,6 +74,33 @@ func TestTranslationCoverage(t *testing.T) {
 			}
 		}
 	}
+	browserCatalogs := make(map[Language]map[string]string)
+	for _, lang := range Supported() {
+		raw, err := os.ReadFile("../web/static/" + lang.Tag() + ".json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var messages map[string]string
+		if err := json.Unmarshal(raw, &messages); err != nil {
+			t.Fatal(err)
+		}
+		for source, translated := range messages {
+			if strings.TrimSpace(source) == "" || strings.TrimSpace(translated) == "" {
+				t.Fatalf("%s has an empty browser translation", lang.Tag())
+			}
+		}
+		browserCatalogs[lang] = messages
+	}
+	for lang, messages := range browserCatalogs {
+		if lang == English {
+			continue
+		}
+		for source := range browserCatalogs[Hungarian] {
+			if messages[source] == "" {
+				t.Errorf("%s browser catalog is missing %q", lang.Tag(), source)
+			}
+		}
+	}
 	calls := regexp.MustCompile(`\b(?:T|t|h)(?:\s+|\(\s*)("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')`)
 	err := filepath.WalkDir("../..", func(name string, entry fs.DirEntry, err error) error {
 		if err != nil {
@@ -108,7 +135,14 @@ func TestTranslationCoverage(t *testing.T) {
 			if json.Unmarshal([]byte(quoted), &source) != nil {
 				continue
 			}
-			for lang, messages := range catalogs {
+			selected := catalogs
+			if filepath.Ext(name) == ".js" {
+				selected = browserCatalogs
+			}
+			for lang, messages := range selected {
+				if lang == English {
+					continue
+				}
 				if messages[source] == "" {
 					t.Errorf("%s: %s is missing %q", name, lang, source)
 				}

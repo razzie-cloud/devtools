@@ -1,3 +1,4 @@
+import {loadMessages} from './messages.js';
 import {hasExtension, loadExtension, needsDOM} from './extensions.js';
 import {bounded, bytes, outputLimit, inspectToken, convertTime, inspectUUID, generateUUID, parseURL, hashTool} from './tools.js';
 let generation=0,worker=null,workerTimer=null,controller=null,debounce=null,transfer=null,activeExtension=null,toolCleanup=null;
@@ -105,8 +106,7 @@ function filter(){
  if($('#no-results'))$('#no-results').hidden=!!$('.tool-card:not([hidden])');
 }
 async function init(){
-language=JSON.parse($('#app').dataset.messages||'{}');
- cancel();const epoch=generation;toolCleanup?.();toolCleanup=null;activeExtension=null;document.body.dataset.ready='false';if($('#main h1'))document.title=$('#main h1').textContent+' · Razzie Cloud';if($('#theme'))$('#theme').value=prefs.theme;updateFields();
+ cancel();const epoch=generation;toolCleanup?.();toolCleanup=null;activeExtension=null;document.body.dataset.ready='false';const messages=await loadMessages($('#app').dataset.language);if(epoch!==generation)return;language=messages;if($('#main h1'))document.title=$('#main h1').textContent+' · Razzie Cloud';if($('#theme'))$('#theme').value=prefs.theme;updateFields();
  document.querySelectorAll('.favorite').forEach(b=>{const yes=prefs.favorites.includes(b.closest('.tool-card').dataset.slug);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'★':'☆';});
  if($('#favorites-only')&&location.hash==='#favorites')$('#favorites-only').checked=true;
  document.querySelectorAll('.tool-group').forEach(group=>{group.open=expandedCategories.has(group.dataset.category);});
