@@ -4,6 +4,25 @@ Original implementation checked on 9 December 2026; the 25-tool expansion was
 checked on 10 December 2026. All checks use local, disposable fixtures; nothing
 was pushed, released or deployed.
 
+## Sidebar and footer (10 December 2026)
+
+- The sidebar divider spans the complete page. On tablet/desktop, its contents
+  stay below the sticky header and fill the available viewport, with Theme at
+  the bottom and an independently scrolling tool directory. Mobile keeps its
+  compact navigation. The existing English/Hungarian input-retention note now
+  appears on the right of the workspace footer.
+- Build, vet, parent `make test-localization`, the full race/browser suite
+  (94 checks across ten packages), and the local production image build pass.
+  Browser regressions check the full-height divider, bottom alignment, footer
+  alignment and stationary sidebar/theme control while scrolling, with collapsed
+  and expanded categories. Existing navigation/history and input-discard checks
+  still pass.
+- Production screenshots were refreshed. English/Hungarian layouts were checked
+  in both themes at 320/390/768/1440/1920 pixels, including expanded navigation
+  at 600-pixel viewport height and theme changes after scrolling. Representative
+  desktop/tablet/mobile screenshots were visually inspected. All fixtures were
+  local; live SSO/provider acceptance and deployment were not run.
+
 ## Expansion checks (10 December 2026)
 
 - Seventeen per-tool implementation assignments completed: sixteen additional

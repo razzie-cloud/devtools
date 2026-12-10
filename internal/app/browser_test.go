@@ -179,7 +179,9 @@ func TestBrowser(t *testing.T) {
 					b.Run(`const boxes=[...document.querySelectorAll('.checkbox-field input')].map(e=>e.getBoundingClientRect());assert(Math.max(...boxes.map(r=>r.left))-Math.min(...boxes.map(r=>r.left))<1,'password checkbox shared edges');`)
 				}
 				if tool.Slug == "index" {
+					checkSidebarLayout(b)
 					b.Run(`assert([...document.querySelectorAll('.tool-group')].every(g=>!g.open),'directory categories collapsed');if(innerWidth>760){const summaries=[...document.querySelectorAll('.tool-group summary')];const rects=summaries.map(e=>e.getBoundingClientRect());assert(rects.every(r=>r.height>=42),'category target heights');assert(Math.max(...rects.map(r=>r.left))-Math.min(...rects.map(r=>r.left))<1,'category shared left edges');summaries.forEach(s=>s.click());await frame();assert([...document.querySelectorAll('.tool-group')].every(g=>g.open),'categories expand independently');assert([...document.querySelectorAll('.tool-nav a')].every(visible),'expanded tool links visible');assert(document.documentElement.scrollWidth<=innerWidth,'expanded sidebar overflow');}`)
+					checkSidebarLayout(b)
 					saveScreenshot(t, b, theme, "sidebar-expanded", width)
 					b.Run(`if(innerWidth>760){document.querySelectorAll('.tool-group summary').forEach(s=>s.click());await frame();}`)
 				}
@@ -205,8 +207,15 @@ func TestBrowser(t *testing.T) {
 	b.Navigate(server.URL + "/tools/diff")
 	b.Run(`await wait(()=>document.body.dataset.ready==='true');el('#input').value='line\n'.repeat(5001);el('[data-action]').click();await wait(()=>el('#feedback').classList.contains('error'));assert(el('#feedback').textContent.includes('5,000'),'diff line limit');assert(el('#input').value.length>0,'limit retains current input');`)
 	hungarian.Store(true)
-	b.Navigate(server.URL + "/")
-	b.Run(`await wait(()=>document.body.dataset.ready==='true');assert(document.documentElement.lang==='hu'&&el('h1').textContent==='Fejlesztői eszközök','Hungarian shell');`)
+	for _, theme := range []string{"light", "dark"} {
+		for _, width := range []int{320, 390, 768, 1440, 1920} {
+			b.Viewport(width, 1000)
+			b.Navigate(server.URL + "/")
+			b.Run(`await wait(()=>document.body.dataset.ready==='true');document.documentElement.dataset.theme=` + browser.Quote(theme) + `;assert(document.documentElement.lang==='hu'&&el('h1').textContent==='Fejlesztői eszközök','Hungarian shell');assert(el('.workspace-footer>div>span:last-child').textContent==='A bemenetek csak az aktív eszközben maradnak meg. Kilépéskor törlődnek.','translated footer');`)
+			checkSidebarLayout(b)
+			saveScreenshot(t, b, theme, "sidebar-hu", width)
+		}
+	}
 
 	b.AssertNoErrors()
 	mu.Lock()
@@ -224,6 +233,31 @@ func TestBrowser(t *testing.T) {
 		}
 	}
 }
+
+func checkSidebarLayout(b *browser.Browser) {
+	b.Run(`
+ assert(!document.querySelector('.sidebar-note p'),'privacy note moved out of sidebar');
+ assert(el('.workspace-footer>div').children.length===2,'footer has app name and privacy note');
+ assert(document.documentElement.scrollWidth<=innerWidth,'footer does not overflow');
+ if(innerWidth>760){
+  scrollTo({top:0,behavior:"instant"});await frame();
+  const sidebar=el('.sidebar').getBoundingClientRect(),workspace=el('.workspace').getBoundingClientRect();
+  assert(Math.abs(sidebar.bottom-workspace.bottom)<1,'sidebar spans the entire page');
+  const content=el('.sidebar-content').getBoundingClientRect(),theme=el('#theme').getBoundingClientRect();
+  assert(Math.abs(content.top-el('.topbar').getBoundingClientRect().bottom)<1,'sidebar meets header');
+  assert(Math.abs(content.bottom-innerHeight)<1,'sidebar fills available viewport');
+  assert(Math.abs(content.bottom-theme.bottom-parseFloat(getComputedStyle(el('.sidebar-content')).paddingBottom))<1,'theme anchored at bottom');
+  assert(el('.tool-nav').getBoundingClientRect().bottom<=el('.sidebar-note').getBoundingClientRect().top,'tool directory does not overlap theme');
+  scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"});await frame();
+  assert(Math.abs(el('.sidebar-content').getBoundingClientRect().top-content.top)<1,'sidebar stays static during page scroll');
+  assert(Math.abs(el('#theme').getBoundingClientRect().bottom-theme.bottom)<1,'theme stays anchored during page scroll');
+  const footer=el('.workspace-footer>div').getBoundingClientRect(),note=el('.workspace-footer>div>span:last-child').getBoundingClientRect();
+  assert(Math.abs(footer.right-note.right)<1,'privacy note aligns with footer right edge');
+  scrollTo({top:0,behavior:"instant"});await frame();
+ }
+ `)
+}
+
 func saveScreenshot(t *testing.T, b *browser.Browser, theme, tool string, width int) {
 	b.Run(`await frame();await Promise.all(document.getAnimations().map(animation=>animation.finished.catch(()=>{})));`)
 	dir := os.Getenv("DEVTOOLS_SCREENSHOT_DIR")

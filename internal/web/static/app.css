@@ -41,6 +41,7 @@ a { text-underline-offset:.2em; }
 .badge.green { background:#eaf4ef; color:#2d695b; } .badge.amber { background:#fbf2e2; color:#886229; }
 .app-layout { display:grid; grid-template-columns:208px minmax(0,1fr); flex:1; width:100%; max-width:1680px; margin:auto; }
 .sidebar { padding:2rem 1rem; border-right:1px solid var(--pico-muted-border-color); display:flex; flex-direction:column; gap:1.7rem; }
+.sidebar-content { display:contents; }
 .eyebrow { font-size:.67rem; text-transform:uppercase; letter-spacing:.12em; font-weight:700; color:var(--pico-muted-color); margin:0 0 .75rem; }
 .sidebar .eyebrow { padding:0 .8rem; }
 .sidebar nav,.sidebar nav ul,.sidebar nav li { display:block; margin:0; padding:0; }
@@ -86,6 +87,7 @@ pre code { padding:0; background:transparent; color:inherit; font-size:inherit; 
 .result-list { margin:0; } .result-list div { display:grid; grid-template-columns:130px minmax(0,1fr); gap:1rem; padding:.8rem 0; border-bottom:1px solid var(--pico-muted-border-color); font-size:.86rem; } .result-list dt { color:var(--pico-muted-color); } .result-list dd { margin:0; overflow-wrap:anywhere; }
 .preview-states { margin-top:1.3rem; font-size:.8rem; } .preview-states summary { color:var(--pico-muted-color); } .preview-states .tool-actions { margin-top:.8rem; }
 .workspace-footer { margin-top:auto; padding-top:2rem; } .workspace-footer>div { display:flex; justify-content:space-between; gap:1rem; border-top:1px solid var(--pico-muted-border-color); padding-top:1rem; font-size:.73rem; color:var(--pico-muted-color); }
+.workspace-footer>div>span:last-child { margin-left:auto; text-align:right; }
 .skip { position:absolute; top:-100px; left:1rem; z-index:4; } .skip:focus { top:1rem; padding:1rem; background:var(--pico-card-background-color); }
 [hidden] { display:none!important; } :focus-visible { outline:2px solid #d5a846; outline-offset:3px; }
 [data-theme=dark] .sidebar nav a[aria-current=page] { background:#3a3226; color:#ffd27d; }
@@ -183,8 +185,8 @@ html:root[data-theme="dark"] {
 }
 
 
-.field{margin-bottom:1rem;} .field:last-child{margin-bottom:0;} .sidebar-note p{font-size:.76rem;} .sidebar-note select{width:100%;} .url-fields{display:grid;gap:.8rem;margin-top:1rem;} .error{border-color:#c66c6c;} .warning{border-color:#d5a846;} #extra{margin-top:1rem;} #result pre{min-height:270px;} .result-list button{white-space:normal;}
-@media(max-width:760px){.sidebar-note{display:block;margin:0;padding:0;border:0;}.sidebar-note p,.sidebar-note label{display:none;}.sidebar{flex-direction:row;align-items:center;justify-content:space-between;}.sidebar-note select{width:110px;}}
+.field{margin-bottom:1rem;} .field:last-child{margin-bottom:0;} .sidebar-note select{width:100%;} .url-fields{display:grid;gap:.8rem;margin-top:1rem;} .error{border-color:#c66c6c;} .warning{border-color:#d5a846;} #extra{margin-top:1rem;} #result pre{min-height:270px;} .result-list button{white-space:normal;}
+@media(max-width:760px){.sidebar-note{display:block;margin:0;padding:0;border:0;}.sidebar-note label{display:none;}.sidebar{flex-direction:row;align-items:center;justify-content:space-between;}.sidebar-note select{width:110px;}}
 .query-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.6rem;align-items:end;}.query-row button{height:42px;} @media(max-width:480px){.query-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.query-row button{grid-column:1/-1;justify-self:start;}}
 
 .history{display:flex;flex:1;min-width:0;}.app-layout{margin:0 auto;}
@@ -193,7 +195,9 @@ html:root[data-theme="dark"] {
 
 /* A grouped, independently scrolling directory keeps 25 tools easy to reach. */
 @media (min-width:761px) {
- .sidebar { position:sticky; top:0; max-height:100svh; min-height:0; align-self:start; }
+ .topbar { position:sticky; top:0; z-index:2; }
+ .sidebar { display:block; padding:0; }
+ .sidebar-content { display:flex; flex-direction:column; gap:1.7rem; padding:2rem 1rem; position:sticky; top:78px; height:calc(100svh - 78px); min-height:0; }
  .tool-nav { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
  .sidebar-note { flex-shrink:0; }
 }
