@@ -1,9 +1,53 @@
 # Dev Tools verification
 
-Implementation checked on 9 December 2026. All checks use local, disposable
-fixtures; nothing was pushed, released or deployed.
+Original implementation checked on 9 December 2026; the 25-tool expansion was
+checked on 10 December 2026. All checks use local, disposable fixtures; nothing
+was pushed, released or deployed.
 
-## Completed
+## Expansion checks (10 December 2026)
+
+- Seventeen per-tool implementation assignments completed: sixteen additional
+  tool pages and the expanded Encoding page. The directory now contains 25
+  tools in seven categories. Gzip and semantic version tools remain excluded.
+- `go build ./...` and `go vet ./...` pass. The complete
+  `CHROMIUM_EXECUTABLE_PATH=/usr/bin/brave go test -race ./... -count=1`
+  suite passes: 86 tests across ten packages, including all tool browser tests.
+- The production browser matrix passes for all 26 views in light/dark at
+  320/390/768/1440 pixels (208 layouts), plus permission-checkbox mode at all
+  eight combinations. Checks cover overflow before/after results, adjacent
+  control heights, panel heading/edge alignment, shared checkbox edges,
+  account visibility, category navigation and card focus.
+- The screenshot run captured 228 frames including initial system-theme views
+  and collapsed/expanded category navigation.
+  Representative desktop, tablet and mobile contact sheets were visually
+  inspected. Thirty-two representative images are retained in screenshots/,
+  including the directory, expanded desktop/tablet sidebar, QR codes, colors
+  and permission controls.
+- Every added tool works through the production worker/lifecycle and direct
+  links. Tests cover known vectors, malformed inputs, precision boundaries,
+  resource limits, mode switches, actual actions and Clear. Regex additionally
+  tests catastrophic-pattern timeout, output amplification preflight and
+  cancellation on navigation. XML and colors use bounded native DOM APIs.
+- Sidebar categories use native details/summary controls and start collapsed.
+  Enter and Space toggle them, categories expand independently, and choices
+  survive HTMX navigation and Back/Forward without entering browser storage.
+  Reload resets them. Closing the active category leaves its draft unchanged;
+  the current category stays marked. Both states pass shared-edge/target-size
+  checks at tablet/desktop widths; the compact mobile navigation is preserved.
+- HTMX navigation across all added tools retains the shared header and fresh
+  inputs/results. History, one-time transfers, late-result suppression,
+  clipboard failure and valid empty output remain covered. Network capture
+  permits only same-origin asset/page GETs and DNS name/type POSTs; pasted
+  sentinels do not enter storage or URLs. The production CSP passes.
+- Server/browser Hungarian catalogs are identical, with source copy for the
+  complete tool inventory. Shared account CSS and logo remain byte-identical
+  to Planner. Browser dependencies have pinned integrity, provenance and
+  retained licenses; 533 relative JS imports resolve to local files.
+- The production Docker image builds as `devtools:check` on the verified local
+  Unix-socket daemon. No database, broker grant, new server API, frontend build
+  pipeline or runtime external assets were added.
+
+## Original release checks
 
 - Go build, vet, full unit/browser suite and full race suite. Shared identity,
   logging, health and healthcheck tests accompany the borrowed implementations.

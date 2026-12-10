@@ -1,9 +1,11 @@
 import {jsonTool, outputLimit, bounded} from './tools.js';
 import {diffLines} from './vendor/diff/index.js';
-self.onmessage=({data})=>{
+import {hasExtension, loadExtension} from './extensions.js';
+self.onmessage=async({data})=>{
  try{
   let result;
-  if(data.tool==='json') result=jsonTool(data.input,data.action,data.indent);
+  if(hasExtension(data.tool)) result=await (await loadExtension(data.tool)).run(data.fields,data.action);
+  else if(data.tool==='json') result=jsonTool(data.input,data.action,data.indent);
   else{
    for(const text of [data.input,data.right]){bounded(text,256<<10);if(text.split('\n').length>5000)throw Error('Diff is limited to 5,000 lines per side.');}
    const changes=diffLines(data.input,data.right,{timeout:1500,maxEditLength:10000});

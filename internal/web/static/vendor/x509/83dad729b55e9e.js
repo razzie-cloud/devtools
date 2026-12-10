@@ -1,0 +1,2 @@
+/* esm.sh - @peculiar/utils@4.1.1/build/encoding/binary */
+import{__exportAll as s}from"./c6e0a061bdd78a.js";import{toUint8Array as f}from"./8b1d3ef1f942c5.js";var u=s({binary:()=>a,decode:()=>e,encode:()=>n,is:()=>i});function n(r){let t=f(r),o="";for(let c of t)o+=String.fromCharCode(c);return o}function e(r){let t=new Uint8Array(r.length);for(let o=0;o<r.length;o++)t[o]=r.charCodeAt(o)&255;return t}function i(r){return typeof r=="string"}var a={encode:n,decode:e,is:i};export{a as binary,u as binary_exports,e as decode,n as encode,i as is};

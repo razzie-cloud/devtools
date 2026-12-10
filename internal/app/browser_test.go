@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -87,7 +88,7 @@ func TestBrowser(t *testing.T) {
 	defer b.Close()
 	defer func() {
 		if failure := recover(); failure != nil {
-			t.Fatalf("%v\nNavigation diagnostic: %s", failure, string(b.Eval(`JSON.stringify({url:location.href,screen:document.querySelector('#app')?.dataset.screen,csp:window.cspErrors,events:window.historyEvents})`)))
+			t.Fatalf("%v\nNavigation diagnostic: %s", failure, string(b.Eval(`JSON.stringify({url:location.href,screen:document.querySelector('#app')?.dataset.screen,csp:window.cspErrors,events:window.historyEvents,active:document.activeElement?.outerHTML,groups:[...document.querySelectorAll('.tool-group')].map(g=>({category:g.dataset.category,open:g.open})),focused:document.hasFocus()})`)))
 		}
 	}()
 	b.Call("Page.addScriptToEvaluateOnNewDocument", map[string]any{"source": `window.cspErrors=[];addEventListener('securitypolicyviolation',e=>cspErrors.push(e.violatedDirective));`})
@@ -112,8 +113,30 @@ func TestBrowser(t *testing.T) {
 	}
 	b.Call("Emulation.setEmulatedMedia", map[string]any{"features": []map[string]string{{"name": "prefers-color-scheme", "value": "light"}}})
 	b.Run(`await wait(()=>document.documentElement.dataset.theme==='light');localStorage.clear();`)
+	// Native category disclosures start closed, support keyboard use and retain
+	// only the user's choices during same-document navigation.
+	b.Navigate(server.URL + "/")
+	b.Run(`await wait(()=>document.body.dataset.ready==='true');assert([...document.querySelectorAll('.tool-group')].every(g=>!g.open),'categories start collapsed');el('.tool-group summary').focus();await frame();assert(document.activeElement===el('.tool-group summary'),'category summary focused');`)
+	for _, event := range []string{"keyDown", "keyUp"} {
+		params := map[string]any{"type": event, "key": "Enter", "code": "Enter", "windowsVirtualKeyCode": 13}
+		if event == "keyDown" {
+			params["text"] = "\r"
+			params["unmodifiedText"] = "\r"
+		}
+		b.Call("Input.dispatchKeyEvent", params)
+	}
+	b.Run(`await wait(()=>el('.tool-group').open);assert(visible(el('.tool-group nav a')),'keyboard reveals tool links');el('.tool-group summary').focus();await frame();assert(document.activeElement===el('.tool-group summary'),'category summary focused');`)
+	for _, event := range []string{"keyDown", "keyUp"} {
+		params := map[string]any{"type": event, "key": " ", "code": "Space", "windowsVirtualKeyCode": 32}
+		if event == "keyDown" {
+			params["text"] = " "
+			params["unmodifiedText"] = " "
+		}
+		b.Call("Input.dispatchKeyEvent", params)
+	}
+	b.Run(`await wait(()=>!el('.tool-group').open);el('[data-category="Data"] summary').click();el('[data-category="Text"] summary').click();await frame();const header=el('.topbar');el('.tool-nav a[href="/tools/sql"]').click();await wait(()=>el('#app').dataset.screen==='sql'&&document.body.dataset.ready==='true');await wait(()=>!document.querySelector('.htmx-settling'));assert(el('.topbar')===header,'category navigation retains header');assert(el('[data-category="Data"]').open&&el('[data-category="Text"]').open&&!el('[data-category="Security"]').open,'independent expansion retained after swap');el('#input').value='select private_draft';el('[data-category="Data"] summary').click();await frame();assert(!el('[data-category="Data"]').open&&el('#input').value==='select private_draft','collapsing active category retains draft');el('.tool-nav a[href="/tools/diff"]').click();await wait(()=>el('#app').dataset.screen==='diff'&&document.body.dataset.ready==='true');await wait(()=>!document.querySelector('.htmx-settling'));assert(!el('[data-category="Data"]').open&&el('[data-category="Text"]').open,'manual collapse retained');history.back();await wait(()=>el('#app').dataset.screen==='sql'&&document.body.dataset.ready==='true');assert(!el('[data-category="Data"]').open,'history does not force category open');assert(!el('#input').value,'history still discards tool input');`)
 	b.Navigate(server.URL + "/tools/json")
-	b.Run(`await wait(()=>document.body.dataset.ready==='true');const x=await import('/static/tools.js');
+	b.Run(`await wait(()=>document.body.dataset.ready==='true');assert([...document.querySelectorAll('.tool-group')].every(g=>!g.open),'reload resets category expansion');const x=await import('/static/tools.js');
  const input='{"id":9007199254740993,"decimal":0.1234567890123456789,"exponent":1e999,"x":1,"\\u0078":2,"child":{"x":3}}';
  const a=x.jsonTool(input,'minify');assert(a.text===input,'lossless JSON');assert(a.warning.includes('x'),'decoded duplicate names');assert(x.jsonTool(input,'format').text.includes('1e999'),'preserve exponent');
  for(const text of ['{"x":}', '{"x":1,}', '//comment\n{}','{"x":NaN}']){let failed=false;try{x.jsonTool(text)}catch(e){failed=true}assert(failed,'invalid JSON rejected');}
@@ -142,19 +165,27 @@ func TestBrowser(t *testing.T) {
 					path = "/tools/" + tool.Slug
 				}
 				b.Navigate(server.URL + path)
-				b.Run(`await wait(()=>document.body.dataset.ready==='true');document.documentElement.dataset.theme=` + browser.Quote(theme) + `;assert(document.documentElement.scrollWidth<=innerWidth,'no page overflow');assert(document.querySelectorAll('h1').length===1,'one heading');assert([...document.images].every(i=>i.complete&&i.naturalWidth),'loaded assets');assert(visible(el('.account-link')),'visible identity');assert(cspErrors.length===0,'CSP');const buttons=[...document.querySelectorAll('.tool-actions button')];if(buttons.length){const heights=buttons.map(b=>b.getBoundingClientRect().height);assert(Math.max(...heights)-Math.min(...heights)<1,'equal action heights');}if(innerWidth===1440&&document.querySelector('.panes')){const rects=[...document.querySelectorAll('.panes>.panel')].map(e=>e.getBoundingClientRect());assert(Math.abs(rects[0].top-rects[1].top)<1,'panel edges');}`)
+				b.Run(`await wait(()=>document.body.dataset.ready==='true');document.documentElement.dataset.theme=` + browser.Quote(theme) + `;assert(document.documentElement.scrollWidth<=innerWidth,'no page overflow');assert(document.querySelectorAll('h1').length===1,'one heading');assert([...document.images].every(i=>i.complete&&i.naturalWidth),'loaded assets');assert(visible(el('.account-link')),'visible identity');assert(cspErrors.length===0,'CSP');const buttons=[...document.querySelectorAll('.tool-actions button')];if(buttons.length){const heights=buttons.map(b=>b.getBoundingClientRect().height);assert(Math.max(...heights)-Math.min(...heights)<1,'equal action heights');}if(innerWidth===1440&&document.querySelector('.panes')){const rects=[...document.querySelectorAll('.panes>.panel')].map(e=>e.getBoundingClientRect());assert(Math.abs(rects[0].top-rects[1].top)<1,'panel edges');const titles=[...document.querySelectorAll('.panel-title')].map(e=>e.getBoundingClientRect());assert(Math.abs(titles[0].bottom-titles[1].bottom)<1,'panel heading baselines');}const selects=[...document.querySelectorAll('.toolbar select')].filter(visible);assert(selects.every(s=>Math.abs(s.getBoundingClientRect().height-42)<1),'consistent option heights');`)
 				if tool.Slug == "index" {
-					b.Run(`el('#search').value='sentinel-no-match';el('#search').dispatchEvent(new Event('input',{bubbles:true}));assert(!el('#no-results').hidden,'empty search');el('#search').value='';el('#search').dispatchEvent(new Event('input',{bubbles:true}));el('.favorite').click();el('.tool-card a').focus();assert(getComputedStyle(el('.tool-card')).outlineStyle==='solid','gold focus');`)
+					b.Run(`assert(document.querySelectorAll('.tool-card').length===25,'complete tool inventory');assert(el('.page-heading .badge').textContent.trim()==='25 tools','dynamic tool count');assert(document.querySelectorAll('.tool-nav nav').length===7,'grouped tool navigation');el('#search').value='sentinel-no-match';el('#search').dispatchEvent(new Event('input',{bubbles:true}));assert(!el('#no-results').hidden,'empty search');el('#search').value='';el('#search').dispatchEvent(new Event('input',{bubbles:true}));el('.favorite').click();el('.tool-card a').focus();assert(getComputedStyle(el('.tool-card')).outlineStyle==='solid','gold focus');`)
 				} else {
-					b.Run(`el('#load-sample').click();assert(el('#input').value,'sample');el('[data-action]').click();await wait(()=>!document.querySelector('.output-empty')||el('#feedback').classList.contains('error'));assert(!el('#feedback').classList.contains('error'),'tool success: '+el('#feedback').textContent);`)
+					b.Run(`el('#load-sample').click();await wait(()=>el('#feedback').textContent==='Sample loaded.');el('[data-action]').click();await wait(()=>!document.querySelector('.output-empty')||el('#feedback').classList.contains('error'));assert(!el('#feedback').classList.contains('error'),'tool success: '+el('#feedback').textContent);await frame();assert(document.documentElement.scrollWidth<=innerWidth,'result does not overflow');assert(cspErrors.length===0,'result CSP');`)
 				}
-				if width == 390 || width == 1440 {
-					if tool.Slug == "index" || tool.Slug == "json" || tool.Slug == "tokens" || tool.Slug == "dns" {
-						saveScreenshot(t, b, theme, tool.Slug, width)
-					}
+				if tool.Slug == "chmod" {
+					b.Run(`el('#mode').value='Checkboxes';el('#mode').dispatchEvent(new Event('change',{bubbles:true}));await frame();assert(!el('#permission-groups').hidden,'visible permissions grid');assert(document.documentElement.scrollWidth<=innerWidth,'permission grid overflow');for(const group of document.querySelectorAll('#permission-groups fieldset')){const boxes=[...group.querySelectorAll('input')].map(e=>e.getBoundingClientRect());assert(Math.max(...boxes.map(r=>r.left))-Math.min(...boxes.map(r=>r.left))<1,'checkbox shared edges');}el('[data-action]').click();await wait(()=>!el('[data-action]').disabled);`)
+					saveScreenshot(t, b, theme, "chmod-checkboxes", width)
 				}
+				if tool.Slug == "passwords" {
+					b.Run(`const boxes=[...document.querySelectorAll('.checkbox-field input')].map(e=>e.getBoundingClientRect());assert(Math.max(...boxes.map(r=>r.left))-Math.min(...boxes.map(r=>r.left))<1,'password checkbox shared edges');`)
+				}
+				if tool.Slug == "index" {
+					b.Run(`assert([...document.querySelectorAll('.tool-group')].every(g=>!g.open),'directory categories collapsed');if(innerWidth>760){const summaries=[...document.querySelectorAll('.tool-group summary')];const rects=summaries.map(e=>e.getBoundingClientRect());assert(rects.every(r=>r.height>=42),'category target heights');assert(Math.max(...rects.map(r=>r.left))-Math.min(...rects.map(r=>r.left))<1,'category shared left edges');summaries.forEach(s=>s.click());await frame();assert([...document.querySelectorAll('.tool-group')].every(g=>g.open),'categories expand independently');assert([...document.querySelectorAll('.tool-nav a')].every(visible),'expanded tool links visible');assert(document.documentElement.scrollWidth<=innerWidth,'expanded sidebar overflow');}`)
+					saveScreenshot(t, b, theme, "sidebar-expanded", width)
+					b.Run(`if(innerWidth>760){document.querySelectorAll('.tool-group summary').forEach(s=>s.click());await frame();}`)
+				}
+				saveScreenshot(t, b, theme, tool.Slug, width)
 				if tool.Slug != "index" {
-					b.Run(`el('#input').value='sentinel-private-input';el('#clear').click();assert(!el('#input').value&&!!document.querySelector('.output-empty'),'Clear');assert(!JSON.stringify(localStorage).includes('sentinel')&&!JSON.stringify(sessionStorage).includes('sentinel'),'no input storage');`)
+					b.Run(`const input=document.querySelector('.field textarea,.field input:not([type=checkbox])');if(input)input.value='sentinel-private-input';el('#clear').click();assert([...document.querySelectorAll('.field textarea,.field input:not([type=checkbox])')].every(e=>!e.value)&&!!document.querySelector('.output-empty'),'Clear');assert(!JSON.stringify(localStorage).includes('sentinel')&&!JSON.stringify(sessionStorage).includes('sentinel'),'no input storage');`)
 				}
 			}
 		}
@@ -217,8 +248,10 @@ func saveScreenshot(t *testing.T, b *browser.Browser, theme, tool string, width 
 		t.Fatal(e)
 	}
 	size := "desktop"
-	if width < 760 {
+	if width == 390 {
 		size = "mobile"
+	} else if width != 1440 {
+		size = strconv.Itoa(width)
 	}
 	if e = os.WriteFile(filepath.Join(dir, theme, tool+"-"+size+".png"), data, 0644); e != nil {
 		t.Fatal(e)

@@ -1,9 +1,8 @@
 # Dev Tools
 
-A private Razzie Cloud developer toolbox. JSON, tokens, time, encodings, URLs,
-UUIDs, line diffs, hashes/HMAC and random strings run in the browser. Only DNS
-lookups use the Go service. There is no database, broker token or saved document
-storage.
+A private Razzie Cloud developer toolbox with 25 tools. Formatting, conversion,
+inspection and generation run in the browser. Only DNS lookups use the Go
+service. There is no database, broker token or saved document storage.
 
 ## Run
 
@@ -38,10 +37,22 @@ component commits/images and deploying remain separate authorized actions.
 
 ## Use and privacy
 
-Tools have direct links at `/tools/<slug>`: `json`, `tokens`, `time`, `encoding`,
-`urls`, `uuid`, `diff`, `hashes`, `dns`. The directory supports search, categories
-and favorites. Theme follows the system unless changed. Only theme/favorites
-persist in browser storage, under the verified Gateway UUID.
+Tools have direct links at `/tools/<slug>`. The directory and sidebar group them
+by category; search and personal favorites help find frequently used tools.
+
+| Category | Direct tool slugs |
+| --- | --- |
+| Data | `json`, `json-explorer`, `convert`, `sql`, `xml`, `uuid`, `numbers` |
+| Text | `diff`, `text`, `unicode`, `regex` |
+| Encoding | `encoding`, `qr` |
+| Time | `time`, `cron` |
+| Networking | `dns`, `ip` |
+| Security | `tokens`, `hashes`, `certificates`, `passwords`, `chmod` |
+| Web | `urls`, `http`, `colors` |
+
+See the [tool layout and behavior](docs/expansion.md) for the expanded inventory.
+All existing tool URLs remain valid. Theme follows the system unless changed.
+Only theme/favorites persist in browser storage, under the verified Gateway UUID.
 
 Inputs/results live only in the active tool. Clear, navigation and reload discard
 them, cancel workers/requests and suppress late output. Expiry-time transfer to
@@ -53,7 +64,7 @@ JWT and PASETO inspection always stays unverified. Only v4.public messages are
 inspected; local payloads remain encrypted, with readable untrusted footers.
 The utility never verifies/signs/decrypts tokens or fetches URLs from claims.
 JSON format/minify preserves number lexemes and duplicate members, warning on
-repeated decoded names. Diff and JSON use cancellable workers. Time requires an
+repeated decoded names. Expensive transformations use cancellable workers. Time requires an
 explicit unit or ISO timestamp with an offset; seconds support millisecond
 precision. The URL editor accepts HTTP(S) URLs and follows browser URL normalization and can change query
 encoding; signed URLs may become invalid. At most 1,000 query parameters are
@@ -65,10 +76,11 @@ resolver-reported, not independently verified. Query names, answers, tokens and
 keys are absent from application logs and URLs. The external resolver sees DNS
 queries and may retain them under its own policy.
 
-Limits: 1 MiB per editor, 4 MiB output, 256 JSON nesting levels; diff permits
+Default limits: 1 MiB per editor, 4 MiB output, 256 JSON nesting levels; diff permits
 256 KiB/5,000 lines per side and a two-second worker budget. DNS has a 4 KiB
 request limit, five-second deadline, 64 KiB upstream cap, 100 displayed records
-and eight concurrent lookups per replica. Excess DNS work returns retryable 429;
+and eight concurrent lookups per replica. Individual tools have tighter limits
+listed in the [expansion reference](docs/expansion.md). Excess DNS work returns retryable 429;
 there is no queue. The DNS JSON adapter is compatible with Cloudflare's documented
 API; it is not the standard DNS wire format.
 

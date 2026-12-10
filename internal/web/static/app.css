@@ -190,3 +190,33 @@ html:root[data-theme="dark"] {
 .history{display:flex;flex:1;min-width:0;}.app-layout{margin:0 auto;}
 
 #feedback.error{color:#a23a3a;}[data-theme=dark] #feedback.error{color:#f1a4a7;}
+
+/* A grouped, independently scrolling directory keeps 25 tools easy to reach. */
+@media (min-width:761px) {
+ .sidebar { position:sticky; top:0; max-height:100svh; min-height:0; align-self:start; }
+ .tool-nav { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+ .sidebar-note { flex-shrink:0; }
+}
+.toolbar>div { min-width:0; max-width:100%; }
+.toolbar select { max-width:100%; }
+.field input:not([type=checkbox]) { width:100%; }
+.checkbox-field { display:flex; align-items:center; gap:.6rem; }
+.checkbox-field input { width:auto; margin:0; }
+.checkbox-field label { margin:0; }
+#extra img,#extra canvas,#extra svg { max-width:100%; height:auto; }
+#extra .tool-actions { align-items:center; }
+.tool-nav nav a { overflow-wrap:anywhere; }
+@media (max-width:480px) { .toolbar>div { flex:1 1 100%; } .toolbar .category { flex-basis:0; } }
+#result img,#result canvas,#result svg { display:block; max-width:100%; height:auto; }
+#result canvas { image-rendering:pixelated; }
+@media (min-width:761px) { .tool-nav { padding:3px; } }
+
+/* Native disclosures keep category navigation compact and keyboard accessible. */
+.tool-group { margin:0 0 .25rem; padding:0; border:0; }
+.tool-group>summary { display:flex; align-items:center; gap:.5rem; min-height:42px; margin:0; padding:.65rem .8rem; border-radius:.45rem; color:var(--pico-muted-color); font-size:.85rem; line-height:1.55; font-weight:600; }
+.tool-group>summary::after { margin-inline-start:auto; flex-shrink:0; }
+.tool-nav .tool-group>summary:focus-visible { outline:2px solid #d5a846; outline-offset:1px; }
+.tool-group>summary:hover { background:var(--pico-muted-border-color); }
+.tool-group[data-current]>summary { color:var(--pico-primary); }
+.tool-group[open]>summary { margin-bottom:.25rem; }
+.tool-group>nav { padding-left:.5rem; }

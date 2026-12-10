@@ -1,0 +1,286 @@
+{
+  "modules": [
+    {
+      "url": "https://esm.sh/@abraham/reflection@0.14.0/es2022/reflection.bundle.mjs",
+      "file": "reflection.js",
+      "upstreamSha256": "826320b3933e9600bd1e5ea1fe2786f51e63c90ce148cbc71123db682786bcc9",
+      "sha256": "286668d42e7fc00d8369adaed18b8bd7a705d019ba1693a95420d30cbb19b55c"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/x509@3.1.0?bundle&target=es2022&exports=X509Certificate,SubjectAlternativeNameExtension&deps=@abraham/reflection@0.14.0,@peculiar/asn1-cms@3.1.0,@peculiar/asn1-csr@3.1.0,@peculiar/asn1-ecc@3.1.0,@peculiar/asn1-pkcs9@3.1.0,@peculiar/asn1-rsa@3.1.0,@peculiar/asn1-schema@3.1.0,@peculiar/asn1-x509@3.1.0,@peculiar/asn1-x509-post-quantum@3.1.0,@peculiar/utils@4.1.1,asn1js@4.1.0,tslib@2.9.1,tsyringe@4.10.0",
+      "file": "index.js",
+      "upstreamSha256": "5e74907f8feaddbe6a9e1feaa0c43780fec4f1b2e0987f19813aa8f2ab1ecb85",
+      "sha256": "22fef18c9cae6ede04130a933b123f316dae58d2b3105e844f539e38e3fac82d"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/x509@3.1.0/X-ZEBhYnJhaGFtL3JlZmxlY3Rpb25AMC4xNC4wLEBwZWN1bGlhci9hc24xLWNtc0AzLjEuMCxAcGVjdWxpYXIvYXNuMS1jc3JAMy4xLjAsQHBlY3VsaWFyL2FzbjEtZWNjQDMuMS4wLEBwZWN1bGlhci9hc24xLXBrY3M5QDMuMS4wLEBwZWN1bGlhci9hc24xLXJzYUAzLjEuMCxAcGVjdWxpYXIvYXNuMS1zY2hlbWFAMy4xLjAsQHBlY3VsaWFyL2FzbjEteDUwOS1wb3N0LXF1YW50dW1AMy4xLjAsQHBlY3VsaWFyL2FzbjEteDUwOUAzLjEuMCxAcGVjdWxpYXIvdXRpbHNANC4xLjEsYXNuMWpzQDQuMS4wLHRzbGliQDIuOS4xLHRzeXJpbmdlQDQuMTAuMA/es2022/x509.bundle.mjs?exports=SubjectAlternativeNameExtension,X509Certificate",
+      "file": "33a3a8f78be801.js",
+      "upstreamSha256": "43897d81f5264fb9dde550209ef32c67083f7216043604622e9ba67067cbb38c",
+      "sha256": "7d8f282f2989adae8303d96ddc6e6f8299291fbdb8b637caab2b56f36c906c34"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/asn1-schema@3.1.0/X-ZEBwZWN1bGlhci91dGlsc0A0LjEuMSxhc24xanNANC4xLjA/es2022/asn1-schema.mjs",
+      "file": "c4c57b65296577.js",
+      "upstreamSha256": "5701dfaa981edf238ae9446b51acf8492c9891950198a8ee1d307657aa1dca63",
+      "sha256": "406de41da6453c5bd4f001659f7dfcaf1f676ac657ea1fb385af95b35ba59919"
+    },
+    {
+      "url": "https://esm.sh/asn1js@4.1.0/X-ZEBwZWN1bGlhci91dGlsc0A0LjEuMQ/es2022/asn1js.mjs",
+      "file": "571f4de463f467.js",
+      "upstreamSha256": "10f03919b7ad5cf6c984109c4325368247571bd1ed2aacc934ff53d22519a3c0",
+      "sha256": "a4c32edb73b3e238752e868426ff61d38885bd0244041a53cb5d7fcfc72dfec2"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/utils.mjs",
+      "file": "02b3d1d1d6299a.js",
+      "upstreamSha256": "f898000cf6e6a8b14c98ae7a85fe83e2235a0a2718789510bb9595bd78cdd9e4",
+      "sha256": "9d449bd0561e36bb0a1e5185ed801d1a35c93ecdc2f7eb300a81ae3b39c65d2d"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/bytes/buffer-source.mjs",
+      "file": "8b1d3ef1f942c5.js",
+      "upstreamSha256": "f8acf6e1561b5e54ebcca7319a0ffb95e30c8137f462baa42f62bab73ba70856",
+      "sha256": "c30f2b3b4f75b6d4385bfbdc72b0ff091b8a52f54958ccc7c74a014b33ea62b8"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/bytes/concat.mjs",
+      "file": "11e560b23442c3.js",
+      "upstreamSha256": "466026aec0bbe89ad48df29f200395aa699b9eed8f5d3c59d2e0706b23210cfb",
+      "sha256": "f904d7ff1012a6b84d61c2492aeb80519ce864cb5224c2e874efc8a060fb0e37"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/bytes/equal.mjs",
+      "file": "7aa1949d955f24.js",
+      "upstreamSha256": "aa35fd4864817babaec59b12f4299e2bee28eaf3c12bc38f3021aba8423e1eb8",
+      "sha256": "41850b1058829dce12cfb32a3b1624adee21a4d6d052bb59b3c1eb6e241bccbb"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/bytes/sequence.mjs",
+      "file": "7ea57cc0acc347.js",
+      "upstreamSha256": "2f647bd992e49c198963da7fb03f7ec9cdfd97b31f357a6d4c5ae219fc365ad5",
+      "sha256": "13eedfabb8c786bcc75b6ff346323aa7eb3f34640ad44ada3016d198a7b515c6"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/bytes.mjs",
+      "file": "b1afccaa3d4e6c.js",
+      "upstreamSha256": "c08c74935a3718168bde79e5a1e286fd773fc415380e854876a6d2abf4996d82",
+      "sha256": "0df59ed1d3267b28d723cb384388709aacad30006e3bff0168acb8c0f3f97bf2"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/_virtual/_rolldown/runtime.mjs",
+      "file": "c6e0a061bdd78a.js",
+      "upstreamSha256": "0ed8b6729d7e3131a5968f8427fc47e2f2c0b344588770eeed2bfb4647821512",
+      "sha256": "c03cf31126f8440f802ebceb9f602fc052b9c7b00a3110877ac2315edbf90490"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/encoding/binary.mjs",
+      "file": "83dad729b55e9e.js",
+      "upstreamSha256": "1e4619e7c2e503361ab4fbe2a589f905f8bb6d76077e2d51c0e9f54c591a7318",
+      "sha256": "77add03072845d9dab89ca6f7e9c8a0ae3a66a0a289981fe02a8c6989ef7bed7"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/encoding/hex.mjs",
+      "file": "fa278d61ad97dd.js",
+      "upstreamSha256": "0e5c816c95ccfc696a1291e01e700335b6e9adda3d5b3584b1bdb088d312a536",
+      "sha256": "e2973ada4cebd60de4578221e5669a911350e3aa181f7e32f75583516acbd523"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/encoding/utf8.mjs",
+      "file": "b63b1cfaae33e1.js",
+      "upstreamSha256": "388dbcc7fe543142036c423e5dac63bc6d8c1296b7c98a15c395fc01cfae5853",
+      "sha256": "010589c55c9c6845e3d29d649ef8b18cfd9a53d8a58a0ae33411e26301e3db33"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/encoding/utf16.mjs",
+      "file": "5f389c9cb0dbfd.js",
+      "upstreamSha256": "d53d9abb6b7908706b8ea32bfabe001000140c39559e95f79ed7b3d86de2aa4e",
+      "sha256": "bb1d011b21006b5b9c0cf008c0023e80b52854d3b69d1bfbb5ddb23f7890a259"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/encoding/base64.mjs",
+      "file": "dc94bf20a78d60.js",
+      "upstreamSha256": "c1beb325fb9e5ff402b39a1bc361fc9bcf37e649e32e6de0133ad9ce9a8a32b2",
+      "sha256": "4917571de3bfb0ddbfcdab93ca827a411d228944229728fa985c6ace1f4e8b86"
+    },
+    {
+      "url": "https://esm.sh/node/buffer.mjs",
+      "file": "b72b0c1ca93519.js",
+      "upstreamSha256": "64fb61aa5f48644d685f9ceabedba60ea6b5d6ce03dac1943e863d00d9e574f3",
+      "sha256": "06b357ba7b56f9a825d12f29e5112c9e3167ee1e8f9b23650a758ff8c74c25a7"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/encoding/base64url.mjs",
+      "file": "627c8970b8e8db.js",
+      "upstreamSha256": "000d399581bc85a5f7cd47a2a560d5ab316bbceb6f457a3176b172ca07707863",
+      "sha256": "8bc9fb82f864e5ff6c14251088e16dea48b7cb5ea7edc88bacd2ee837b57d65f"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/integer/uint.mjs",
+      "file": "8e7307f540af4a.js",
+      "upstreamSha256": "2b890a9877cdac492908b68e79a64d6ffec3037244ec372aa652ff87258f09c4",
+      "sha256": "c847b2f84744df6e153b1e4a387e03d380c2cf3a87ddc067c3d99b4c1a2bd44f"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/integer/int.mjs",
+      "file": "82d70d5a403392.js",
+      "upstreamSha256": "a334feca83004a443b6b051f599eb5b43a9b876dce2b0551983dfb3ab00a4fd6",
+      "sha256": "bd4a8ce410950ea435507570034dad565810a4219c3a60b921e16c031b8bd5c6"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/pem/pem.mjs",
+      "file": "c32b72b0f3f1aa.js",
+      "upstreamSha256": "32942e5ebb5615bd944da35a65fc160a280e82a488d45747c9aa516debef96ce",
+      "sha256": "8462dc01483c0126afbc53513d2e50d777fd948d5419e834ac86437cb58e6d05"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/converters/registry.mjs",
+      "file": "50f0c3e6f33f3e.js",
+      "upstreamSha256": "f59124c621f43bf12e1160ccf923119507f0d7b3206a584c65d7d2341a4f20b0",
+      "sha256": "501c2aa277a0f4465340c06ce119895230d75f6f1e8372e1ffefddeabf9215a9"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/converters/defaults.mjs",
+      "file": "23db1ddf9f034a.js",
+      "upstreamSha256": "c9cc03e08a44ad005a5fbea37acde97796867c8ab4c0a8a0a776ea633189ff72",
+      "sha256": "3a8c2d58f8de06b320c70b34cbf14d1a7a0cc3e566dd087a1295247d226d6031"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/converters/convert.mjs",
+      "file": "2507e5e73d0c65.js",
+      "upstreamSha256": "07c67572034bdd76dacfb7033dae8518141571c0bf4ca7ee87361de72b49aa2c",
+      "sha256": "10607a1ee730a06dff4905b6f57fe849085253ec949d88317e480f9274b954bc"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/legacy/buffer-source-converter.mjs",
+      "file": "421d9fd32fe300.js",
+      "upstreamSha256": "403ce09c2f6a32a472cb4748f4b468501e595e39d1231bd19a2ab752bcc5ce2a",
+      "sha256": "c62472510dea471293a1bb5a02f9b4167b8e18ee71cf5bdbe9ea92d9758ba9bf"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/legacy/convert.mjs",
+      "file": "6c7c99ccda0199.js",
+      "upstreamSha256": "ee0143ff463f357b3028dca68f21c1323969009f75977264ee57aa0825353073",
+      "sha256": "f0a3b528c20bbe5cb30306e291dcbfbe6f1a0ab0d607b00f24a5d2c61db2e1c7"
+    },
+    {
+      "url": "https://esm.sh/@peculiar/utils@4.1.1/es2022/build/legacy/functions.mjs",
+      "file": "4e92086940090d.js",
+      "upstreamSha256": "386f4ac698e6e5427de659a193a9aed14c129ac5ac07ea12a7b7cd8405efb595",
+      "sha256": "e6b3de711ef50c23fc699be12c6dfabafa7007e0f5ae5c814a812646394abf0f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@abraham/reflection",
+      "version": "0.14.0",
+      "url": "https://registry.npmjs.org/@abraham/reflection/-/reflection-0.14.0.tgz",
+      "integrity": "sha512-fk3FHamRhh46mA61gTzCj01rij4Qi6Dny9EcfQOz+V0whD1KPyhP96JXQONYmqPYg67zbAWd62W3hq/xm6lT9g==",
+      "license": "MIT",
+      "files": 1
+    },
+    {
+      "name": "@peculiar/asn1-cms",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-cms/-/asn1-cms-3.1.0.tgz",
+      "integrity": "sha512-SEXNrOQbjLNZpw6sEU+vO+UFYEYeYqOelit2T6WP9B82V72qPjjVQtr/L/d9XihtkG5JCdAFBJIY05ACTbunXg==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/asn1-csr",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-csr/-/asn1-csr-3.1.0.tgz",
+      "integrity": "sha512-DH1cOkbwaPL9iKXB95U5TMiuy82sjGLJ4IdFR/Vv3t8LAKgd4TGSJb3D1ZgoHZrVTl1pehYCrWXnocmw6/ofDw==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/asn1-ecc",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-ecc/-/asn1-ecc-3.1.0.tgz",
+      "integrity": "sha512-bZ4OWLDvZfMHb4kYf0/iCq2Tf75lLRjDSH+NdzpwmnJVJ2ec3VHyp0P/bwSA1naw6/cQOdVaAH0wNANx1sq5lA==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/asn1-pkcs9",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-pkcs9/-/asn1-pkcs9-3.1.0.tgz",
+      "integrity": "sha512-tlTZyod4CjtvkbkOJlmE/Hr0IOYWl+1vLVJ031utcTykcb0n7z2DqPT/Ii4gfTuWrlr4XpTDFBu1jBMv5oDHqw==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/asn1-rsa",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-rsa/-/asn1-rsa-3.1.0.tgz",
+      "integrity": "sha512-KN31m8tcjLkoNh18ooxSy09cTaWfF+gSw0U1G1j7zsU8yXfut6Wxm3HQ8Jje+imR3Krgd0oK+FI2e2RIvXM54g==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/asn1-schema",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-schema/-/asn1-schema-3.1.0.tgz",
+      "integrity": "sha512-YYlOD0XlKWKuSw9SwN1IiD6qQ4mFd4zOzDd+8u1yJhTdIuy30vTjjbEInoAKj+xzRfjNHluSxXnJSyzFMqrtaQ==",
+      "license": "MIT",
+      "files": 1
+    },
+    {
+      "name": "@peculiar/asn1-x509",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-x509/-/asn1-x509-3.1.0.tgz",
+      "integrity": "sha512-GLdK/4Xrn1OKdvYVjIyq37dDFAM/g/InnPFgBFP0SUleSyrKHXPzu0ZSJcxWPjfYnukW8EirPlPwb3Ek4E0uTA==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/asn1-x509-post-quantum",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/asn1-x509-post-quantum/-/asn1-x509-post-quantum-3.1.0.tgz",
+      "integrity": "sha512-ZcyNOpSHLhhX0kDvgMfPOME/HngL2TmJCtQTK6pu8vl2EFSbu18hikE0u3SynPOLMQiDyxI/FSlNPwX3DpEE3Q==",
+      "license": "MIT",
+      "files": 0
+    },
+    {
+      "name": "@peculiar/utils",
+      "version": "4.1.1",
+      "url": "https://registry.npmjs.org/@peculiar/utils/-/utils-4.1.1.tgz",
+      "integrity": "sha512-Iw+pcp/fKEmKFhM3GCBXWBnfI/KvgZiAnquogvkQf+ExvrVSaj6H0Exa3nU0LgyNRpgnOFyFFpm4T2jAcvbJ0Q==",
+      "license": "MIT",
+      "files": 22
+    },
+    {
+      "name": "@peculiar/x509",
+      "version": "3.1.0",
+      "url": "https://registry.npmjs.org/@peculiar/x509/-/x509-3.1.0.tgz",
+      "integrity": "sha512-wjrnCx9lwiRyusHZcNuujCDQ5hplsVyH0j8KMkVGWYb+UwfbgS/0vfDnE72OpUMRJ5/Snz2Tz75LjqvZF8+tWw==",
+      "license": "MIT",
+      "files": 2
+    },
+    {
+      "name": "asn1js",
+      "version": "4.1.0",
+      "url": "https://registry.npmjs.org/asn1js/-/asn1js-4.1.0.tgz",
+      "integrity": "sha512-kcL7adqQpfp+n+18Hh43X5bmN97JSULs26OpJSycfQA6pWXxxPUgMZc+SqfmB3im32zno+u2qxCd7fTJxVai+A==",
+      "license": "BSD-3-Clause",
+      "files": 1
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+      "license": "0BSD",
+      "files": 0
+    },
+    {
+      "name": "tsyringe",
+      "version": "4.10.0",
+      "url": "https://registry.npmjs.org/tsyringe/-/tsyringe-4.10.0.tgz",
+      "integrity": "sha512-axr3IdNuVIxnaK5XGEUFTu3YmAQ6lllgrvqfEoR16g/HGnYY/6We4oWENtAnzK6/LpJ2ur9PAb80RBt7/U4ugw==",
+      "license": "MIT",
+      "files": 0
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+/* esm.sh - @peculiar/utils@4.1.1/build/bytes/concat */
+import{isBufferSource as i,toUint8Array as c,toView as s}from"./8b1d3ef1f942c5.js";function y(f){let e=[],n=0;for(let r of f){let u=c(r);e.push(u),n+=u.byteLength}let t=new Uint8Array(n),o=0;for(let r of e)t.set(r,o),o+=r.byteLength;return t}function a(f,e,...n){let t,o;typeof e=="function"?(t=Array.from(f),o=e):i(f)?t=[f,e,...n].filter(i):(t=Array.from(f),e&&t.push(e),t.push(...n));let r=y(t);return o?s(r,o):r.buffer}export{a as concat,y as concatToUint8Array};

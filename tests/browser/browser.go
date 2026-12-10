@@ -85,7 +85,7 @@ func Start(route func(Request) Response) *Browser {
 	}
 	profile, e := os.MkdirTemp("", "files-browser-*")
 	check(e)
-	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	b := &Browser{profile: profile, cancel: cancel, pending: map[int64]chan message{}, closed: make(chan struct{})}
 	b.cmd = exec.CommandContext(ctx, binary, "--headless", "--no-sandbox", "--disable-gpu", "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0", "--remote-debugging-address=127.0.0.1", "--user-data-dir="+profile, "--autoplay-policy=no-user-gesture-required", "about:blank")
 	if e = b.cmd.Start(); e != nil {

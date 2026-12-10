@@ -34,7 +34,7 @@ func New(cfg config.Config, v *gatewayidentity.Verifier, h *health.Monitor) (htt
 	if v == nil {
 		return nil, errors.New("signed gateway identity is required")
 	}
-	t, e := template.New("pages").Funcs(template.FuncMap{"categories": func() []string { return []string{"Data", "Text", "Security", "Networking"} }}).Parse(web.Templates)
+	t, e := template.New("pages").Funcs(template.FuncMap{"categories": toolCategories}).Parse(web.Templates)
 	if e != nil {
 		return nil, e
 	}
@@ -100,7 +100,7 @@ type view struct {
 func (v view) T(s string) string { return v.Language.T(s) }
 func (a *Server) page(w http.ResponseWriter, r *http.Request) {
 	lang := locale.Select(r.Header.Get("Accept-Language"))
-	v := view{Language: lang, UserID: r.Header.Get("X-Auth-Request-User"), Name: r.Header.Get("X-Auth-Request-Name"), Admin: a.verifier.IsAdmin(r), Home: a.cfg.LandingOrigin, Account: a.verifier.AccountURL(a.cfg.LandingOrigin), Tools: Tools, Title: "Dev Tools"}
+	v := view{Language: lang, UserID: r.Header.Get("X-Auth-Request-User"), Name: r.Header.Get("X-Auth-Request-Name"), Admin: a.verifier.IsAdmin(r), Home: a.cfg.LandingOrigin, Account: a.verifier.AccountURL(a.cfg.LandingOrigin), Tools: orderedTools(), Title: "Dev Tools"}
 	if slug := r.PathValue("slug"); slug != "" {
 		for i := range Tools {
 			if Tools[i].Slug == slug {

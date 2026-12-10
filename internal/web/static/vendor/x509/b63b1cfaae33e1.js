@@ -1,0 +1,2 @@
+/* esm.sh - @peculiar/utils@4.1.1/build/encoding/utf8 */
+import{__exportAll as r}from"./c6e0a061bdd78a.js";import{toUint8Array as n}from"./8b1d3ef1f942c5.js";var u=r({decode:()=>t,encode:()=>o,utf8:()=>c});function o(e){return new TextEncoder().encode(e)}function t(e){return new TextDecoder("utf-8",{fatal:!1}).decode(n(e))}var c={encode:o,decode:t};export{t as decode,o as encode,c as utf8,u as utf8_exports};

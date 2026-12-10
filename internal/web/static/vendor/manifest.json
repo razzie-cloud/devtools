@@ -19,5 +19,204 @@
     "url": "https://registry.npmjs.org/uuid/-/uuid-14.0.3.tgz",
     "integrity": "sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==",
     "files": 22
+  },
+  {
+    "name": "sql-formatter",
+    "version": "15.10.0",
+    "url": "https://registry.npmjs.org/sql-formatter/-/sql-formatter-15.10.0.tgz",
+    "integrity": "sha512-9cdsDFzPQukym8i9Eedc72L9y/2wEi2pQZVE/3eXthFjDOnvvmzCIk+N6miWbBixdWXU2qdV92V7PLnvlNgEfA==",
+    "files": 1,
+    "adaptation": "Distributed browser bundle wrapped in isolated ESM scope; source map reference removed. Includes Nearley 2.20.1.",
+    "sha256": "e4a8771958ebe530201880ab06bd0eaaeb07dfe509d70a87f9f862229050b99b"
+  },
+  {
+    "name": "croner",
+    "version": "11.1.0",
+    "url": "https://registry.npmjs.org/croner/-/croner-11.1.0.tgz",
+    "integrity": "sha512-M22AqGQpnUb35pzV2lu0VNH4M0DzUrcqzkI71K8u6OtbVmkIWH4Jkb+2jwqi1kAooaNezm5AbErJizspj6k4qw==",
+    "files": 1,
+    "sha256": {
+      "croner.js": "34f03f23292d9d6dd182fa3626f85b884d0fce4e7992bcf7fd6d77a667d59bc4"
+    }
+  },
+  {
+    "name": "cronstrue",
+    "version": "3.66.0",
+    "url": "https://registry.npmjs.org/cronstrue/-/cronstrue-3.66.0.tgz",
+    "integrity": "sha512-p/Vtxv04dpdayMBRhsUy8cMI5dQrDvqlRDybH8UQYORQl5Oi4nKrH1WNmLDlREEdo1FOcHBooZRmdi560G8afA==",
+    "files": 2,
+    "transform": "UMD exports wrapped in native ESM; Hungarian locale require bound to local cronstrue.js.",
+    "sha256": {
+      "cronstrue.js": "c2865bba21400e102385c89a07b5b7b3642022e303777cccf690f7c2d71136de",
+      "hu.js": "7b21911cbc63aebea0f1c7a2b6b5a4894eace33cfaaf0493f2c004bab98836df"
+    }
+  },
+  {
+    "name": "yaml",
+    "version": "2.9.1",
+    "url": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
+    "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+    "files": 73
+  },
+  {
+    "name": "papaparse",
+    "version": "5.7.1",
+    "url": "https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz",
+    "integrity": "sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==",
+    "files": 1
+  },
+  {
+    "name": "qrcode-generator",
+    "version": "2.0.4",
+    "url": "https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz",
+    "integrity": "sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==",
+    "files": 1,
+    "adaptation": "Native dist/qrcode.mjs copied unchanged to index.js; browser TextEncoder supplies UTF-8 bytes."
+  },
+  {
+    "name": "@abraham/reflection",
+    "version": "0.14.0",
+    "url": "https://registry.npmjs.org/@abraham/reflection/-/reflection-0.14.0.tgz",
+    "integrity": "sha512-fk3FHamRhh46mA61gTzCj01rij4Qi6Dny9EcfQOz+V0whD1KPyhP96JXQONYmqPYg67zbAWd62W3hq/xm6lT9g==",
+    "license": "MIT",
+    "files": 1
+  },
+  {
+    "name": "@peculiar/asn1-cms",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-cms/-/asn1-cms-3.1.0.tgz",
+    "integrity": "sha512-SEXNrOQbjLNZpw6sEU+vO+UFYEYeYqOelit2T6WP9B82V72qPjjVQtr/L/d9XihtkG5JCdAFBJIY05ACTbunXg==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/asn1-csr",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-csr/-/asn1-csr-3.1.0.tgz",
+    "integrity": "sha512-DH1cOkbwaPL9iKXB95U5TMiuy82sjGLJ4IdFR/Vv3t8LAKgd4TGSJb3D1ZgoHZrVTl1pehYCrWXnocmw6/ofDw==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/asn1-ecc",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-ecc/-/asn1-ecc-3.1.0.tgz",
+    "integrity": "sha512-bZ4OWLDvZfMHb4kYf0/iCq2Tf75lLRjDSH+NdzpwmnJVJ2ec3VHyp0P/bwSA1naw6/cQOdVaAH0wNANx1sq5lA==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/asn1-pkcs9",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-pkcs9/-/asn1-pkcs9-3.1.0.tgz",
+    "integrity": "sha512-tlTZyod4CjtvkbkOJlmE/Hr0IOYWl+1vLVJ031utcTykcb0n7z2DqPT/Ii4gfTuWrlr4XpTDFBu1jBMv5oDHqw==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/asn1-rsa",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-rsa/-/asn1-rsa-3.1.0.tgz",
+    "integrity": "sha512-KN31m8tcjLkoNh18ooxSy09cTaWfF+gSw0U1G1j7zsU8yXfut6Wxm3HQ8Jje+imR3Krgd0oK+FI2e2RIvXM54g==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/asn1-schema",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-schema/-/asn1-schema-3.1.0.tgz",
+    "integrity": "sha512-YYlOD0XlKWKuSw9SwN1IiD6qQ4mFd4zOzDd+8u1yJhTdIuy30vTjjbEInoAKj+xzRfjNHluSxXnJSyzFMqrtaQ==",
+    "license": "MIT",
+    "files": 1
+  },
+  {
+    "name": "@peculiar/asn1-x509",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-x509/-/asn1-x509-3.1.0.tgz",
+    "integrity": "sha512-GLdK/4Xrn1OKdvYVjIyq37dDFAM/g/InnPFgBFP0SUleSyrKHXPzu0ZSJcxWPjfYnukW8EirPlPwb3Ek4E0uTA==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/asn1-x509-post-quantum",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/asn1-x509-post-quantum/-/asn1-x509-post-quantum-3.1.0.tgz",
+    "integrity": "sha512-ZcyNOpSHLhhX0kDvgMfPOME/HngL2TmJCtQTK6pu8vl2EFSbu18hikE0u3SynPOLMQiDyxI/FSlNPwX3DpEE3Q==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "@peculiar/utils",
+    "version": "4.1.1",
+    "url": "https://registry.npmjs.org/@peculiar/utils/-/utils-4.1.1.tgz",
+    "integrity": "sha512-Iw+pcp/fKEmKFhM3GCBXWBnfI/KvgZiAnquogvkQf+ExvrVSaj6H0Exa3nU0LgyNRpgnOFyFFpm4T2jAcvbJ0Q==",
+    "license": "MIT",
+    "files": 22
+  },
+  {
+    "name": "@peculiar/x509",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/@peculiar/x509/-/x509-3.1.0.tgz",
+    "integrity": "sha512-wjrnCx9lwiRyusHZcNuujCDQ5hplsVyH0j8KMkVGWYb+UwfbgS/0vfDnE72OpUMRJ5/Snz2Tz75LjqvZF8+tWw==",
+    "license": "MIT",
+    "files": 2
+  },
+  {
+    "name": "asn1js",
+    "version": "4.1.0",
+    "url": "https://registry.npmjs.org/asn1js/-/asn1js-4.1.0.tgz",
+    "integrity": "sha512-kcL7adqQpfp+n+18Hh43X5bmN97JSULs26OpJSycfQA6pWXxxPUgMZc+SqfmB3im32zno+u2qxCd7fTJxVai+A==",
+    "license": "BSD-3-Clause",
+    "files": 1
+  },
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+    "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==",
+    "license": "0BSD",
+    "files": 0
+  },
+  {
+    "name": "tsyringe",
+    "version": "4.10.0",
+    "url": "https://registry.npmjs.org/tsyringe/-/tsyringe-4.10.0.tgz",
+    "integrity": "sha512-axr3IdNuVIxnaK5XGEUFTu3YmAQ6lllgrvqfEoR16g/HGnYY/6We4oWENtAnzK6/LpJ2ur9PAb80RBt7/U4ugw==",
+    "license": "MIT",
+    "files": 0
+  },
+  {
+    "name": "ipaddr.js",
+    "version": "2.5.0",
+    "url": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-2.5.0.tgz",
+    "integrity": "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==",
+    "files": 1,
+    "adaptation": "CommonJS/browser export wrapper changed to native ESM default export; parser body unchanged.",
+    "sha256": "77ddbfd14011a548ca0d3ba9f13b93e8325ab645eb16b66b583f202a00a7122a"
+  },
+  {
+    "name": "eff-large-wordlist",
+    "version": "2016-07-18",
+    "url": "https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt",
+    "integrity": "sha512-y3GFUvtKOCmbpwWhNFLqoq+yA86JC+AXBoBxZKHyZ4NEHDiMbMBue9dHBiz/+MBZjrAgxS4PEwAv1lJvPgP+JA==",
+    "files": 1,
+    "adaptation": "Original 7,776 words retained in order; dice indices removed and exported as a frozen ESM array. CC-BY-4.0, Electronic Frontier Foundation.",
+    "sha256": "08108b376ec540c5c5ab57f09395592d45cf0f7926d6b7bf048059ddc5431516"
+  },
+  {
+    "name": "entities",
+    "version": "9.0.0",
+    "url": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+    "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
+    "license": "BSD-2-Clause",
+    "files": 5,
+    "adaptation": "Only native ESM decoder and UTF-8 escaping dependency closure copied; source map references removed. Runtime source otherwise unchanged.",
+    "sha256": {
+      "decode.js": "abec17d71ba74e2cd9d119c9528a0b5a6562104240bec253e64255fa68c3fd9e",
+      "decode-codepoint.js": "c2a743745c90ccdd36dd2a2f855b70e19400bf850a962846bed7f18ae940a2ea",
+      "escape.js": "4161dd2f12ff61713ee32ad51210a369a03c1122ddd84bb5256e8fd4491a156f",
+      "internal/decode-data-format.js": "e89424f214e8d6ed9405ea5153dfaac18c5f1b29d50e388e6e2a83dfaae8e32f",
+      "generated/decode-data-html.js": "6c76a84914159ba12126fbe9f0480ccd056b45a78cc6faec57f9accb4132562f"
+    }
   }
 ]

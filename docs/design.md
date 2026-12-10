@@ -12,37 +12,45 @@ there are no shared workspaces, public inputs or interactions between users.
 - Support the shared Razzie Cloud identity, branding, themes and mobile layout.
 - Prefer platform APIs and maintained libraries to custom parsers or cryptography.
 
-This document records the first-release design. The implemented app follows the
+This document records the original design and its expanded utility inventory.
+The [expansion](expansion.md) describes the 25-tool layout. The app follows the
 contracts below; see [verification](verification.md) for completed checks and
 remaining live acceptance. Static mockups remain under `docs/mockups/`.
 
 ## Utility inventory
 
-The first release is intentionally smaller than the full inventory. Later items
-remain planned candidates, not requirements for shipping the first release.
+The original nine-tool release has been expanded to the full inventory below
+and six additional tools. The expansion keeps the same privacy and navigation
+contracts.
 
 | Area | Utilities | Delivery |
 | --- | --- | --- |
-| JSON | Format/minify, validation with error locations | First release |
-| JSON | JSON Pointer lookup and structural document comparison | Later |
-| Tokens | JWT and PASETO inspection, readable claims and dates | First release |
-| Time | Unix seconds/milliseconds and ISO dates; UTC/local conversion | First release |
-| Encoding | Base64/Base64URL, URL component encoding and decoding | First release |
-| Encoding | HTML entities and hex/UTF-8 conversion | Later |
-| URLs | Parse/edit scheme, host, port, path, repeated query parameters and fragment | First release |
-| Identifiers | Generate UUID v4/v7; inspect version, variant and applicable timestamps | First release |
-| Text | Two-input line diff | First release |
-| Text | Sorting/deduplication, case conversion, character/byte/line counts | Later |
-| Hashes and random data | SHA-256/384/512, HMAC generation/verification, secure random strings | First release |
-| Networking | DNS queries for A, AAAA, CNAME, MX, TXT, NS, SOA, PTR and CAA | First release |
-| Networking | IPv4/IPv6 inspection, CIDR membership, ranges and subnet splitting | Later |
-| Regex | JavaScript matching, capture groups, flags and replacement preview | Later |
-| Cron | Explain expressions and preview executions in a selected time zone | Later |
-| Structured data | YAML/JSON and CSV/JSON conversion with explicit limitations | Later |
-| Numbers | Binary/octal/decimal/hex conversion, bit inspection, byte-size conversion | Later |
-| Certificates | Pasted PEM inspection: subject, issuer, dates, SANs and fingerprints | Later |
-| Passwords | Password/passphrase generation with length and character controls | Later |
-| HTTP reference | Status-code search, pasted-header inspection, cache directive explanations | Later |
+| JSON | Format/minify, validation with error locations | Available |
+| JSON | JSON Pointer lookup and structural document comparison | Available |
+| Tokens | JWT and PASETO inspection, readable claims and dates | Available |
+| Time | Unix seconds/milliseconds and ISO dates; UTC/local conversion | Available |
+| Encoding | Base64/Base64URL, URL component encoding and decoding | Available |
+| Encoding | HTML entities and hex/UTF-8 conversion | Available |
+| URLs | Parse/edit scheme, host, port, path, repeated query parameters and fragment | Available |
+| Identifiers | Generate UUID v4/v7; inspect version, variant and applicable timestamps | Available |
+| Text | Two-input line diff | Available |
+| Text | Sorting/deduplication, case conversion, character/byte/line counts | Available |
+| Hashes and random data | SHA-256/384/512, HMAC generation/verification, secure random strings | Available |
+| Networking | DNS queries for A, AAAA, CNAME, MX, TXT, NS, SOA, PTR and CAA | Available |
+| Networking | IPv4/IPv6 inspection, CIDR membership, ranges and subnet splitting | Available |
+| Regex | JavaScript matching, capture groups, flags and replacement preview | Available |
+| Cron | Explain expressions and preview executions in a selected time zone | Available |
+| Structured data | YAML/JSON and CSV/JSON conversion with explicit limitations | Available |
+| Numbers | Binary/octal/decimal/hex conversion, bit inspection, byte-size conversion | Available |
+| Certificates | Pasted PEM inspection: subject, issuer, dates, SANs and fingerprints | Available |
+| Passwords | Password/passphrase generation with length and character controls | Available |
+| HTTP reference | Status-code search, pasted-header inspection, cache directive explanations | Available |
+| SQL | Format queries with an explicit dialect, without execution | Available |
+| Unicode | Code points, UTF-8 bytes, invisible characters and normalization | Available |
+| QR | Local text/URL QR generation with SVG/PNG downloads | Available |
+| Colors | Color conversion, alpha previews and foreground/background contrast | Available |
+| Permissions | Unix permission bits, octal and symbolic forms | Available |
+| XML | Bounded formatting, validation, namespaces and XPath inspection | Available |
 
 ## Interaction design
 
@@ -228,9 +236,9 @@ reproducible. The selected, pinned browser dependencies are recorded in
 
 ## Delivery and acceptance
 
-1. Review this plan, then implement the protected shell and the first-release
-   tools, including PASETO inspection and DNS. Keep later utilities out of the
-   initial implementation. Static mockups remain separate from the implemented app.
+1. Implement the protected shell and the inventory above, including the
+   expanded tools described in [expansion](expansion.md). Preserve PASETO
+   inspection, DNS limits and browser-local processing. Static mockups remain separate from the implemented app.
 2. Verify malformed encodings, Unicode, timestamp bounds, UUID vectors, known
    hash/HMAC results, diff limits and untrusted text rendering. Test PASETO v4
    messages with signatures/footers, local tokens and unsupported versions; JWT
